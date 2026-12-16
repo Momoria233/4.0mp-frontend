@@ -1,0 +1,33 @@
+<view class="surface {{isDark ? 'dark' : ''}}" wx:if="{{event}}">
+  <scroll-view class="section-scroll" scroll-y="{{true}}" enable-back-to-top="{{section === 'games'}}">
+    <bao-header/>
+    <view class="page-body tab-body">
+      <text class="h1 games-title">游戏大厅</text>
+      <view class="game-feature">
+        <view class="game-visual">
+          <image class="game-art" src="{{event.game.cover}}" mode="aspectFill"/>
+          <image class="puzzle-seams" src="/assets/ui/puzzle.svg" mode="scaleToFill" aria-hidden="true"/>
+        </view>
+        <view class="game-feature-footer">
+          <view><text class="h2">{{event.game.title}}</text><text class="game-feature-caption">结算与游玩记录</text></view>
+          <button hover-class="nav-touch" hover-start-time="0" hover-stay-time="65" class="nav-link {{press === 'free' ? 'nav-pressed' : ''}} game-launch labeled-button" data-mode="free" bindtap="launch"><text class="button-label">开始演示</text></button>
+        </view>
+      </view>
+      <view class="section">
+        <view class="section-head"><text class="h2">游玩模式</text></view>
+        <view class="rows mode-list">
+          <view class="row mode-line" wx:for="{{event.modes}}" wx:key="id">
+            <view class="mode-title"><text class="h3">{{item.title}}</text><text class="caption">{{item.description}}</text></view>
+            <button wx:if="{{item.available}}" hover-class="nav-touch" hover-start-time="0" hover-stay-time="65" class="nav-link {{press === item.id ? 'nav-pressed' : ''}} secondary mode-action" data-mode="{{item.id}}" bindtap="launch">{{item.complete && item.id !== 'free' ? '再试一次' : '开始'}}</button>
+            <view wx:else class="mode-lock"><image class="ui-icon" src="/assets/ui/lock.svg"/>待解锁</view>
+          </view>
+        </view>
+      </view>
+      <view class="section">
+        <view class="section-head"><text class="h2">游玩记录</text><text wx:if="{{event.games.length}}" class="muted small">{{event.games.length}} 局</text></view>
+        <text wx:if="{{!event.games.length}}" class="empty game-empty">完成一局后，结果会显示在这里。</text>
+        <view wx:else class="rows"><view class="row game-record" wx:for="{{event.games}}" wx:key="runId" wx:if="{{index < 8}}"><text>{{item.title}}</text><text class="muted small">{{item.success ? (item.points ? '+' + item.points + ' 点' : '已完成') : '未达标'}}</text></view></view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

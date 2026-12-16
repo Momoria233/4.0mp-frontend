@@ -1,0 +1,56 @@
+.bar {
+  box-sizing:border-box; position:fixed; z-index:30; bottom:0; left:0; right:0;
+  --idle:#536889; --tint:#1859d2;
+  background:#fff; color:var(--idle); box-shadow:0 -4px 22px rgba(42,71,132,.065);
+  border-top:1px solid #e4ecf6;
+  padding:5px max(8px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+}
+.bar.dark { --idle:#c2d1e7; --tint:#a0caff; background:#18253e; border-color:#293e5c; }
+.tabs { touch-action:none; position:relative; max-width:660px; margin:auto; display:flex; }
+.tab.tab {
+  box-sizing:border-box; position:relative; flex:1; width:0; min-width:0; height:52px; background:none;
+  border:0; color:inherit; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:4px; padding:0; margin:0; line-height:1.2; font-size:11px; font-weight:500; border-radius:15px;
+}
+.tab::after { border:0; }
+.icon { display:flex; align-items:center; justify-content:center; position:relative; height:24px; width:42px; }
+.icon .tab-icon { width:23px; height:23px; }
+.tab.tab.locked { background:transparent; color:#677997; opacity:1; }
+.dark .tab.tab.locked { color:#a6b6cf; }
+.locked .icon .neutral-icon { opacity:.68; }
+.tab-lock {
+  box-sizing:border-box; position:absolute; bottom:1px; right:2px; width:9px; height:8px; border-radius:2px;
+  color:inherit; background:currentColor; box-shadow:0 0 0 1.5px #fff;
+}
+.tab-lock::before { box-sizing:border-box; content:""; position:absolute; width:7px; height:6px; top:-4px; left:1px; border:1.5px solid currentColor; border-radius:4px 4px 0 0; }
+.dark .tab-lock { box-shadow:0 0 0 1.5px #18253e; }
+.tab.active { color:var(--tint); font-weight:600; }
+.icon .tinted-icon { position:absolute; top:.5px; left:9.5px; opacity:0; filter:brightness(0) saturate(100%) invert(31%) sepia(98%) saturate(2319%) hue-rotate(209deg) brightness(93%); }
+.dark .icon .tab-icon { filter:brightness(0) invert(.87); }
+.dark .icon .tinted-icon { filter:brightness(2.2); }
+.active .tinted-icon { opacity:1; }
+.active .neutral-icon { opacity:0; }
+
+/* One indicator behind five equal hit areas. Match the original 44 × 30 icon well. */
+.selection {
+  position:absolute; top:2.4px; left:0; width:20%; height:30px; pointer-events:none;
+}
+.pill { margin:auto; width:44px; height:100%; border-radius:15px; background:#e1efff; }
+.dark .pill { background:#234575; }
+.tracking .selection { transition:none !important; }
+@media (prefers-reduced-motion:no-preference) {
+  .animate .pill { transition:transform 170ms cubic-bezier(.2,.76,.28,1); }
+  .animate.tracking .pill { transform:scale(1.15,1.08); }
+}
+/* Let the compositor retarget an in-flight transition at its actual position. */
+.animate .selection { transition:transform 240ms cubic-bezier(.24,.78,.25,1); }
+.animate .tab { transition:color 150ms cubic-bezier(.22,.68,.32,1); }
+.animate .tab-icon { transition:opacity 150ms cubic-bezier(.22,.68,.32,1); }
+.animate .icon { transition:transform 180ms cubic-bezier(.2,.78,.24,1); }
+.animate .active .icon { transform:scale(1.045); }
+@media (prefers-reduced-motion:reduce) {
+  .animate .selection,.animate .tab,.animate .tab-icon { transition:none; }
+  .animate .icon,.animate .active .icon { transition:none; transform:none; }
+}
+
+.bar.covered { pointer-events:none; }

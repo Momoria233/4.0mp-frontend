@@ -1,0 +1,92 @@
+<view class="surface {{isDark ? 'dark' : ''}} {{event.canEnter ? 'live' : 'guest'}} {{posterOpen ? 'poster-open' : ''}}" wx:if="{{event}}">
+  <scroll-view class="section-scroll" scroll-y="{{true}}" enable-back-to-top="{{section === 'home'}}">
+    <bao-header home="{{true}}" avatar="{{event.avatar}}" showNotices="{{event.canEnter}}" noticeHeld="{{press === 'notices'}}"/>
+    <view wx:if="{{!event.canEnter}}" class="main-art">
+      <image class="poster-art" src="{{event.banner}}" mode="widthFix" aria-label="活动海报"/>
+      <view class="poster-link" bindtap="previewPoster" hover-class="tap" aria-role="button" aria-label="{{posterOpen ? '收起海报' : '放大查看完整活动海报'}}">
+        <view class="poster-tag"><image class="white-icon" src="/assets/ui/expand.svg" mode="aspectFit"/>{{posterOpen ? '收起海报' : '查看海报'}}</view>
+      </view>
+    </view>
+    <view class="page-body tab-body">
+      <block wx:if="{{!event.canEnter}}">
+        <view class="visitor-ticket">
+          <view class="ticket-summary">
+            <view class="visitor-title" aria-label="{{event.eventDetails.name}}">
+              <text>{{event.eventDetails.title}}</text>
+              <text wx:if="{{event.eventDetails.edition}}" class="visitor-edition edition-numeric">{{event.eventDetails.edition}}</text>
+            </view>
+            <view class="ticket-line">
+              <image class="ui-icon" src="/assets/ui/calendar.svg" mode="aspectFit"/>
+              <text>{{event.eventDetails.shortDate}}</text>
+              <text class="visitor-status {{event.phase}}"><text class="dot"/>{{event.label}}</text>
+            </view>
+            <view class="ticket-line">
+              <image class="ui-icon" src="/assets/ui/pin.svg" mode="aspectFit"/>
+              <text>{{event.eventDetails.venue}}</text>
+            </view>
+          </view>
+          <view class="ticket-seam" aria-hidden="true"/>
+          <view class="actions visitor-actions">
+            <button hover-class="nav-touch" hover-start-time="0" hover-stay-time="65" class="nav-link {{press === 'transport' ? 'nav-pressed' : ''}} secondary" data-topic="transport" bindtap="visitorInfo"><image class="ui-icon" src="/assets/ui/map.svg" mode="aspectFit"/>场地信息</button>
+            <button hover-class="nav-touch" hover-start-time="0" hover-stay-time="65" class="nav-link {{press === 'tickets' ? 'nav-pressed' : ''}} primary" data-topic="tickets" bindtap="visitorInfo"><image class="ui-icon" src="/assets/ui/ticket.svg" mode="aspectFit"/>活动购票</button>
+          </view>
+        </view>
+        <view class="section identity">
+          <view class="section-head">
+            <text class="h2">我的入场身份</text>
+            <button class="plain" data-topic="identity" bindtap="visitorInfo" hover-class="tap">个人信息<view class="chevron"/></button>
+          </view>
+          <bao-pass name="{{event.profile.name}}" avatar="{{event.avatar}}" number="{{event.pass.number}}" date="{{event.eventDetails.date}}"/>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="event-now">
+          <text class="now-status"><text class="dot"/>{{event.label}}</text>
+          <view wx:if="{{event.now}}" class="now-programme">
+            <text class="now-time edition-numeric">{{event.now.time}}</text>
+            <text class="now-title">{{event.now.title}}</text>
+          </view>
+        </view>
+        <view class="home-story">
+          <view class="story-scene">
+            <image class="story-art {{event.main.coverMode === 'widthFix' ? 'top-crop' : ''}}" src="{{event.main.cover}}" mode="{{event.main.coverMode || 'aspectFill'}}"/>
+            <view class="chapter-meta">主线　{{event.main.no === '序' ? '序章' : '第 ' + event.main.no + ' 幕'}}</view>
+            <text wx:if="{{event.main.state === '新解锁'}}" class="release">新章节</text>
+          </view>
+          <view class="story-content">
+            <view class="story-heading">
+              <text class="story-title">{{event.main.title}}</text>
+              <text class="read-meta">{{event.main.complete ? '已读完' : (event.main.percent ? '已读 ' + event.main.percent + '%' : '尚未阅读')}}</text>
+            </view>
+            <text class="story-summary">{{event.main.description}}</text>
+            <button hover-class="nav-touch" hover-start-time="0" hover-stay-time="65" class="nav-link {{press === event.main.id ? 'nav-pressed' : ''}} story-button labeled-button" bindtap="story">
+              <text class="button-label">{{event.main.complete ? '重温章节' : (event.main.percent ? '继续阅读' : '开始阅读')}}</text>
+            </button>
+          </view>
+        </view>
+        <view class="contribution-band panel">
+          <view class="collective">
+            <view class="split"><text class="metric-label">{{event.labels.collective}}</text><text class="metric-number {{event.progressText === event.collective + '%' ? 'edition-numeric' : 'qualitative'}}">{{event.progressText}}</text></view>
+            <view class="progress" aria-label="{{event.labels.collective + ' ' + event.progressText}}"><view class="progress-fill" style="width:{{event.collective}}%"/></view>
+          </view>
+          <view class="my-contribution">
+            <text class="metric-label">{{event.labels.personal}}</text>
+            <view><text class="personal-number edition-numeric">{{event.personal}}</text><text class="metric-unit"> {{event.labels.unit}}</text></view>
+          </view>
+        </view>
+        <view class="quick-actions">
+          <button class="quick-scan primary" bindtap="explore" hover-class="tap"><image class="ui-icon" src="/assets/ui/scan.svg" mode="aspectFit"/><text>扫码探索</text></button>
+          <button class="quick-game secondary" bindtap="games" hover-class="tap"><image class="ui-icon" src="/assets/ui/games.svg" mode="aspectFit"/><text>游戏大厅</text></button>
+        </view>
+        <view class="section schedule-section">
+          <view class="section-head"><text class="h2">活动日程</text><button hover-class="nav-touch" hover-start-time="0" hover-stay-time="65" class="nav-link {{press === 'schedule' ? 'nav-pressed' : ''}} plain" bindtap="schedule">查看全部<view class="chevron"/></button></view>
+          <view class="schedule-list rows">
+            <view class="schedule-item" wx:for="{{event.upcoming}}" wx:key="time">
+              <text class="time edition-numeric">{{item.time}}</text><text class="schedule-dot {{item.current ? 'current' : ''}}"/><text class="row-main">{{item.title}}</text><text class="schedule-state {{item.current ? 'current' : ''}}">{{item.current ? '进行中' : '下一场'}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+</view>

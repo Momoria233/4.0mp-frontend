@@ -1,0 +1,8 @@
+@import "./home/content.wxss";
+@import "./story/content.wxss";
+@import "./games/content.wxss";
+@import "./scan/content.wxss";
+@import "./mine/content.wxss";
+
+.section-pane,.section-scroll { height:100vh; }
+.pane-hidden { display:none; }

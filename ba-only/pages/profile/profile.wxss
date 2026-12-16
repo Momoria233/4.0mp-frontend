@@ -1,0 +1,12 @@
+.section { margin-top:18px; }
+.portrait { width:58px; height:58px; border-radius:50%; border:2px solid var(--soft); }
+.social-list { margin-top:8px; }
+.social { min-height:52px; padding:3px 0; gap:9px; }
+.social-logo { width:23px; height:23px; flex:none; border-radius:7px; }
+.social-label { width:66px; flex:none; font-size:14px; }
+.social .row-main { height:44px; text-align:right; color:var(--ink); }
+.save-profile { --control-width:100%; }
+
+.edit-input.focused { border-color:var(--accent); box-shadow:0 0 0 3px rgba(43,115,237,.14); }
+.social.focused .social-label { color:var(--accent); }
+.social.focused { box-shadow:inset 0 -2px var(--accent); }

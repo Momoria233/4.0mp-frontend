@@ -1,0 +1,1 @@
+<view class="prompt"><text>{{message}}</text><button bindtap="activation" hover-class="tap">激活身份</button></view>

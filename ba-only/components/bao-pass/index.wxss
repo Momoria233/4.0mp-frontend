@@ -1,0 +1,29 @@
+.pass {
+  position:relative; overflow:hidden; padding:15px 18px 0; border-radius:var(--radius,20px);
+  color:#fff; background:linear-gradient(15deg,rgba(18,58,153,.69),transparent 48%),linear-gradient(115deg,#163781 0%,#2055c6 48%,#2871dc 85%,#54aefd);
+  box-shadow:0 10px 24px rgba(23,70,159,.17), inset 0 1px 0 rgba(255,255,255,.24);
+}
+.pass-orbit { position:absolute; width:277px; height:202px; top:-12px; right:-30px; opacity:.82; pointer-events:none; }
+.pass-top,.pass-bottom,.pass-main { position:relative; display:flex; align-items:center; gap:10px; font-size:13px; }
+.pass-brand,.pass-number,.pass-date { font-family:var(--display,"Arial Narrow",sans-serif); font-weight:700; }
+.pass-brand { font-size:24px; line-height:1; transform:skewX(-9deg); }
+.pass-label { padding-left:10px; border-left:1px solid rgba(255,255,255,.45); line-height:1.1; }
+.pass-state { margin-left:auto; display:flex; align-items:center; gap:5px; padding:5px 10px; border-radius:20px; background:rgba(10,44,113,.68); font-size:12px; }
+.pass-dot { width:6px; height:6px; border-radius:50%; background:#ffd199; }
+.ready .pass-dot { background:#66ffdc; }
+.pass-main { gap:13px; min-height:76px; padding:10px 0; box-sizing:border-box; }
+.pass-avatar { box-sizing:border-box; width:49px; height:49px; border:2px solid #fff; border-radius:50%; flex:none; }
+.pass-name { min-width:0; font-size:22px; line-height:1.35; font-weight:650; overflow-wrap:anywhere; text-shadow:0 1px 5px #1f51b7; }
+.pass-bottom { justify-content:space-between; min-height:42px; border-top:1px solid rgba(255,255,255,.23); text-shadow:0 1px 4px #113f96; }
+.pass-id { display:flex; align-items:baseline; gap:8px; }
+.pass-number { font-size:22px; line-height:1; letter-spacing:1px; }
+.pass-date { font-size:18px; line-height:1; white-space:nowrap; letter-spacing:.6px; }
+.large .pass-main { min-height:115px; }
+.large .pass-avatar { width:60px; height:60px; }
+.large .pass-orbit { top:2px; }
+@media (max-width:350px) {
+  .pass { padding:13px 14px 0; }
+  .pass-top { gap:8px; }
+  .pass-label { padding-left:8px; }
+  .pass-orbit { right:-50px; }
+}

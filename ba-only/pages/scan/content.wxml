@@ -1,0 +1,51 @@
+<view class="surface {{isDark ? 'dark' : ''}}" wx:if="{{event}}">
+  <scroll-view class="section-scroll" scroll-y="{{true}}" enable-back-to-top="{{section === 'scan'}}">
+    <bao-header/>
+    <view class="page-body tab-body explore-body">
+      <text class="h1 explore-title">场内探索</text>
+      <view class="explore-progress">
+        <image class="trail" src="/assets/ui/trail.svg" mode="aspectFit" aria-hidden="true"/>
+        <view class="explore-summary">
+          <text class="h3">探索进度</text>
+          <view class="explore-metric edition-numeric">{{event.exploreCount}}<text> / {{event.exploreTotal}}</text></view>
+          <view class="progress" aria-label="探索进度"><view class="progress-fill" style="width:{{event.exploreTotal ? 100 * event.exploreCount / event.exploreTotal : 0}}%"/></view>
+        </view>
+      </view>
+      <view wx:if="{{result}}" class="result {{result.status === 'ok' ? 'result-good' : ''}}" aria-role="status">
+        <view class="split"><text class="h3">{{result.title}}</text><text wx:if="{{result.points}}" class="state">+{{result.points}} {{event.labels.unit}}</text></view><text class="caption">{{result.message}}</text>
+      </view>
+      <view class="section">
+        <view class="section-head"><text class="h2">线索图鉴</text><text class="muted small">已发现 {{event.foundCount}}</text></view>
+        <view class="clue-strip" wx:for="{{event.clues}}" wx:key="id">
+          <view class="clue-icon {{item.found ? 'found' : ''}}">{{item.found ? '✓' : '?'}}</view>
+          <view class="row-main"><text class="h3">{{item.found ? item.title : '未发现线索'}}</text><text class="caption">{{item.description}}</text></view>
+        </view>
+      </view>
+      <view class="section">
+        <view class="section-head"><text class="h2">场内任务</text></view>
+        <view class="rows"><view class="row explore-task" wx:for="{{event.tasks}}" wx:key="id">
+          <text class="task-mark {{item.found ? 'found' : ''}}" aria-hidden="true">{{item.found ? '✓' : ''}}</text>
+          <view class="row-main"><text class="h3">{{item.title}}</text><text class="caption">{{item.description}}</text></view><text class="{{item.found ? 'state' : 'muted small'}}">{{item.found ? '已完成' : '待完成'}}</text>
+        </view></view>
+      </view>
+      <view class="section">
+        <view class="section-head"><text class="h2">打卡记录</text></view>
+        <view wx:if="{{!event.records.length && !event.oldRecords.length}}" class="empty">第一次打卡后，记录会显示在这里。</view>
+        <view class="rows" wx:else>
+          <view class="row" wx:for="{{event.records}}" wx:key="id"><text>{{item.title}}</text><text class="muted small">{{item.code}}</text></view>
+          <view class="row" wx:for="{{event.oldRecords}}" wx:key="code"><text>历史打卡 · {{item.code}}</text><text class="muted small">{{item.day}}</text></view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+  <view class="scan-primary">
+    <button class="primary scan-button" bindtap="startScan" disabled="{{scanning}}" hover-class="tap"><image class="ui-icon" src="/assets/ui/scan.svg" mode="aspectFit"/>{{scanning ? '等待扫码…' : '扫描场内二维码'}}</button>
+  </view>
+  <view wx:if="{{showReveal}}" class="reveal" catchtap="closeReveal">
+    <view class="reveal-inner" catchtap="noop" aria-role="dialog" aria-label="{{result.title}}">
+      <text class="h1">{{result.title}}</text><text class="body-text">{{result.message}}</text>
+      <button wx:if="{{result.chapterUnlocked}}" class="primary" bindtap="showChapters">查看新章节</button>
+      <button class="{{result.chapterUnlocked ? 'secondary' : 'primary'}}" bindtap="closeReveal">继续探索</button>
+    </view>
+  </view>
+</view>

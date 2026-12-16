@@ -1,0 +1,81 @@
+<view class="page {{isDark ? 'dark' : ''}}">
+  <nav-bar title="开发者工具"></nav-bar>
+
+  <view class="content nav-offset" style="padding-top: {{layout.navContentTopRpx}}rpx">
+    <block wx:if="{{unlocked}}">
+      <view class="qr-panel card">
+        <view class="sec-head" style="margin-bottom: 6rpx">
+          <view class="dia"></view>
+          <text class="sec-title">打卡二维码</text>
+          <view class="sec-line"></view>
+          <text class="sec-meta">扫码 +1</text>
+        </view>
+
+        <view class="code-row">
+          <input
+            class="field"
+            value="{{code}}"
+            maxlength="8"
+            bindinput="onCodeInput"
+            placeholder="编号"
+            placeholder-class="field-ph"
+          />
+          <view class="ghost" bindtap="randomize" hover-class="press">随机生成</view>
+        </view>
+
+        <view class="qr-code">
+          <canvas type="2d" id="qrcanvas"></canvas>
+        </view>
+
+        <text class="qr-meta">{{payload}}</text>
+
+        <view class="qr-actions">
+          <view class="btn btn-ghost" bindtap="copyPayload" hover-class="press">复制内容</view>
+          <view class="btn btn-primary" bindtap="saveImage" hover-class="press">保存图片</view>
+        </view>
+      </view>
+
+      <view class="notice card" style="margin-top: 22rpx">
+        <view class="n-ic">i</view>
+        <text class="notice-text">把二维码打印或截图放在摊位上。玩家扫码一次记 1 收藏点，同一张二维码重复扫不会加点。</text>
+      </view>
+
+      <view class="card" style="overflow: hidden; margin-top: 22rpx">
+        <view class="danger-row">
+          <view class="d-txt">
+            <text class="d-title">清空打卡记录</text>
+            <text class="d-sub">用于测试后重置本机的收藏进度</text>
+          </view>
+          <view class="d-btn" bindtap="clearRecords" hover-class="press">清空</view>
+        </view>
+        <view class="danger-row">
+          <view class="d-txt">
+            <text class="d-title">重置个人资料</text>
+            <text class="d-sub">昵称、头像、社交媒体 ID 全部清空</text>
+          </view>
+          <view class="d-btn" bindtap="resetProfile" hover-class="press">重置</view>
+        </view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="dev-lock card">
+        <view class="lock-ic"><image src="/assets/icons/ic-lock.png" mode="aspectFit"></image></view>
+        <text class="dl-title blk">需要开发者口令</text>
+        <text class="dl-desc blk">这里可以生成打卡二维码</text>
+        <text class="dl-desc blk">仅工作人员使用</text>
+        <input
+          class="field"
+          password="{{true}}"
+          value="{{pwd}}"
+          bindinput="onPwd"
+          placeholder="开发者口令"
+          placeholder-class="field-ph"
+          confirm-type="done"
+          bindconfirm="unlock"
+        />
+        <view class="btn btn-primary" bindtap="unlock" hover-class="press">解锁</view>
+      </view>
+    </block>
+  </view>
+</view>

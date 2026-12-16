@@ -1,0 +1,71 @@
+<view class="surface detail {{event.settings.reducedMotion ? 'reduced' : ''}} {{isDark ? 'dark' : ''}}" wx:if="{{event}}">
+  <bao-header back="{{true}}"/>
+  <view class="page-body standalone">
+    <text class="h1">{{title}}</text>
+    <view class="section">
+      <view wx:if="{{topic === 'schedule'}}" class="rows">
+        <view class="row" wx:for="{{event.schedule}}" wx:key="time"><text class="state edition-numeric schedule-time">{{item.time}}</text><view class="row-main"><text class="h3">{{item.title}}</text><text class="caption">{{item.description}}</text></view><text wx:if="{{item.current}}" class="state">进行中</text></view>
+        <text class="caption">示例日程，现场安排以正式公告为准。</text>
+      </view>
+      <view wx:elif="{{topic === 'notices'}}" class="rows"><view class="row" wx:for="{{event.notices}}" wx:key="title"><view><text class="h3">{{item.title}}</text><text class="caption">{{item.body}}</text></view></view></view>
+      <view wx:elif="{{topic === 'settings'}}" class="rows">
+        <view class="row"><text>深色外观</text><switch checked="{{isDark}}" color="#2161df" bindchange="setTheme" aria-label="深色外观"/></view>
+        <view class="row"><text>播放音频</text><switch checked="{{event.settings.sound}}" color="#2161df" bindchange="setSound" aria-label="播放音频"/></view>
+        <view class="slider-row">
+          <view class="split"><text>音量</text><text class="slider-value">{{adjusting === 'volume' ? value : event.settings.volume}}%</text></view>
+          <slider class="setting-slider" data-key="volume" bindchanging="previewValue" min="0" max="100" value="{{event.settings.volume}}" activeColor="#2161df" bindchange="setVolume" aria-label="音量"/>
+        </view>
+        <view class="slider-row">
+          <view class="split"><text>字间隔</text><text class="slider-value">{{adjusting === 'textSpeed' ? value : event.settings.textSpeed}} 毫秒</text></view>
+          <slider class="setting-slider" data-key="textSpeed" bindchanging="previewValue" min="10" max="65" value="{{event.settings.textSpeed}}" activeColor="#2161df" bindchange="setTextSpeed" aria-label="显示速度"/>
+        </view>
+        <view class="row"><text>减少动态效果</text><switch checked="{{event.settings.reducedMotion}}" color="#2161df" bindchange="setMotion" aria-label="减少动态效果"/></view>
+      </view>
+      <view wx:elif="{{topic === 'records'}}" class="rows">
+        <view class="row"><text>个人贡献</text><text class="state">{{event.personal}} {{event.labels.unit}}</text></view>
+        <view class="row" wx:for="{{event.records}}" wx:key="id"><text>{{item.title}}</text><text class="muted small">{{item.code}}</text></view>
+        <view class="row" wx:for="{{event.oldRecords}}" wx:key="code"><text>历史打卡 · {{item.code}}</text><text class="muted small">{{item.day}}</text></view>
+        <view class="row" wx:for="{{event.games}}" wx:key="runId"><text>{{item.title}}</text><text class="muted small">{{item.success ? '已完成' : '未达标'}}</text></view>
+        <text wx:if="{{!event.records.length && !event.games.length && !event.oldRecords.length}}" class="caption">参与活动后，打卡和挑战会显示在这里。</text>
+      </view>
+      <view wx:elif="{{topic === 'transport'}}" class="panel venue-info">
+        <view class="venue-top">
+          <image class="venue-trail" src="/assets/ui/trail.svg" mode="aspectFit" aria-hidden="true"/>
+          <text class="venue-city">{{venue.city}}</text>
+          <text class="h2">{{venue.venue}}</text>
+        </view>
+        <view class="venue-details">
+          <view class="info-detail"><image class="ui-icon" src="/assets/ui/calendar.svg" mode="aspectFit"/><text>{{venue.shortDate}}</text></view>
+          <view class="info-detail"><image class="ui-icon" src="/assets/ui/pin.svg" mode="aspectFit"/><text>{{venue.address}}</text></view>
+          <button hover-class="tap" hover-start-time="0" hover-stay-time="55" class="primary info-action" bindtap="location">{{venue.latitude && venue.longitude ? '打开地图' : '复制场馆地址'}}</button>
+        </view>
+      </view>
+      <view wx:elif="{{topic === 'tickets'}}" class="panel venue-info">
+        <image class="ticket-cover" src="/assets/images/hero-games.jpg" mode="aspectFill" aria-label="活动插画"/>
+        <view class="venue-details">
+          <text class="h2">{{venue.name}}</text>
+          <view class="info-detail"><image class="ui-icon" src="/assets/ui/calendar.svg" mode="aspectFit"/>{{venue.shortDate}}</view>
+          <view class="info-detail"><image class="ui-icon" src="/assets/ui/pin.svg" mode="aspectFit"/>{{venue.venue}}</view>
+          <text wx:if="{{event.phase === 'post'}}" class="ticket-state">活动已结束。</text>
+          <button hover-class="tap" hover-start-time="0" hover-stay-time="55" wx:elif="{{ticketsAvailable}}" class="primary info-action" bindtap="openTickets">前往购票</button>
+          <text wx:else class="ticket-state">购票入口待主办方开放。</text>
+        </view>
+      </view>
+      <view wx:elif="{{topic === 'identity'}}" class="stack">
+        <bao-pass wx:if="{{event.activated}}" name="{{event.profile.name}}" avatar="{{event.avatar}}" number="{{event.pass.number}}" date="{{event.eventDetails.date}}"/>
+        <view wx:else class="visitor-identity">
+          <image class="visitor-avatar" src="{{event.avatar}}" mode="aspectFill"/>
+          <view><text class="h2">{{event.profile.name || '游客'}}</text><text class="caption">身份待激活</text></view>
+        </view>
+        <view class="rows identity-actions">
+          <button hover-class="tap" hover-start-time="0" hover-stay-time="55" class="row" bindtap="edit"><text>{{event.profile ? '编辑资料' : '填写个人资料'}}</text><view class="chevron muted"/></button>
+        </view>
+        <view wx:if="{{!event.activated && event.phase !== 'post'}}" class="identity-activation">
+          <text class="h3">现场激活</text><text class="caption">领取实体身份卡后，可以扫码或输入卡面数字。</text>
+          <button hover-class="tap" hover-start-time="0" hover-stay-time="55" class="primary info-action" bindtap="activate">激活身份</button>
+        </view>
+      </view>
+      <view wx:else class="panel"><text class="body-text">实体卡激活、场内扫码或入场遇到问题时，请联系现场服务台。</text></view>
+    </view>
+  </view>
+</view>

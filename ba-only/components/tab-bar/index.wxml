@@ -1,0 +1,10 @@
+<view class="tabbar">
+  <view class="tab {{active === 'home' ? 'on' : ''}}" bindtap="goHome" hover-class="none">
+    <image class="tab-icon" src="{{active === 'home' ? '/assets/icons/tab-home-on.png' : '/assets/icons/tab-home.png'}}" mode="aspectFit"></image>
+    <text class="tab-label">主页</text>
+  </view>
+  <view class="tab {{active === 'mine' ? 'on' : ''}}" bindtap="goMine" hover-class="none">
+    <image class="tab-icon" src="{{active === 'mine' ? '/assets/icons/tab-user-on.png' : '/assets/icons/tab-user.png'}}" mode="aspectFit"></image>
+    <text class="tab-label">我的</text>
+  </view>
+</view>

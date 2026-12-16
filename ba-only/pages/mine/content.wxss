@@ -1,0 +1,8 @@
+.mine-heading { margin:0 0 14px; }
+.mine-heading .ui-icon { width:17px; height:17px; }
+.signature { margin:14px 3px 0; font-size:14px; }
+.stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:17px 6px; text-align:center; }
+.stats > view + view { border-left:1px solid var(--line); }
+.stat { font-size:34px; line-height:1; color:var(--accent); }
+.mine-activation .caption { font-size:14px; margin:8px 0 18px; line-height:1.65; }
+.mine-activation .primary { --control-width:100%; }

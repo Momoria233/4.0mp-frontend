@@ -1,0 +1,49 @@
+<view class="activation {{event.settings.reducedMotion ? 'reduced' : ''}} {{manual ? 'manual-entry' : ''}}" wx:if="{{event}}">
+  <view class="admission-shell">
+    <bao-header title="数字身份" back="{{true}}"/>
+    <view class="activation-content">
+      <block wx:if="{{step < 0}}">
+        <view class="card-outline" aria-hidden="true">
+          <image class="card-orbit" src="/assets/ui/orbit.svg" mode="aspectFit"/>
+          <text class="card-brand edition-numeric">BAO 4.0</text><text class="card-kind">实体身份卡</text>
+        </view>
+        <view class="activation-form">
+          <text class="h1">激活数字身份</text>
+          <block wx:if="{{event.phase !== 'post'}}">
+            <block wx:if="{{manual}}">
+              <text class="light-caption">输入实体身份卡上印的数字。</text>
+              <input class="activation-number-input" type="number" value="{{cardNumber}}" placeholder="卡面数字" placeholder-class="activation-number-placeholder" aria-label="卡面数字" bindinput="setCardNumber" confirm-type="done" bindconfirm="submitNumber"/>
+              <button class="primary activation-button" bindtap="submitNumber" disabled="{{!cardNumber}}">确认激活</button>
+              <button class="activation-alternate" bindtap="backToScan">返回扫码</button>
+            </block>
+            <block wx:else>
+              <text class="light-caption">扫描实体身份卡，或输入卡面数字。</text>
+              <button class="primary activation-button" disabled="{{scanning}}" bindtap="scan" hover-class="tap"><image class="ui-icon" src="/assets/ui/scan.svg" mode="aspectFit"/>{{scanning ? '等待扫码…' : '扫描实体身份卡'}}</button>
+              <button class="activation-alternate" bindtap="openNumberInput" disabled="{{scanning}}">输入卡面数字</button>
+            </block>
+          </block>
+          <text wx:else class="light-caption">活动已结束。</text>
+          <text wx:if="{{result}}" class="error" aria-role="alert">{{result}}</text>
+        </view>
+      </block>
+      <block wx:elif="{{step < 2}}">
+        <view class="card-outline pulse" aria-hidden="true">
+          <image class="card-orbit" src="/assets/ui/orbit.svg" mode="aspectFit"/>
+          <text class="card-brand edition-numeric">BAO 4.0</text><text class="card-kind">实体身份卡</text>
+        </view>
+        <view class="activation-form">
+          <text class="h1">{{sequence[step].title}}</text>
+          <text class="light-caption" aria-role="status">{{sequence[step].detail}}</text>
+          <view class="stages"><view class="stage current"/><view class="stage {{step > 0 ? 'current' : ''}}"/><view class="stage"/></view>
+          <button class="secondary activation-button" bindtap="skip">跳过动画</button>
+        </view>
+      </block>
+      <view wx:else class="finish">
+        <text class="h1">{{sequence[step].title}}</text>
+        <text class="light-caption">{{event.phase === 'pre' ? '活动开场后，即可开始场内体验。' : '欢迎加入 BAO 4.0。'}}</text>
+        <bao-pass name="{{event.profile.name}}" avatar="{{event.avatar}}" number="{{event.pass.number}}" date="{{event.eventDetails.date}}" large="{{true}}"/>
+        <button class="primary activation-button" bindtap="enter">{{event.phase === 'pre' ? '返回活动介绍' : '进入活动'}}</button>
+      </view>
+    </view>
+  </view>
+</view>

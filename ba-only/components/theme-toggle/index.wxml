@@ -1,0 +1,7 @@
+<view class="theme-toggle {{isDark ? 'dark' : ''}}" style="top: {{topRpx}}rpx" bindtap="onToggle" hover-class="none">
+  <view class="knob">
+    <image src="{{isDark ? '/assets/icons/ic-moon.png' : '/assets/icons/ic-sun.png'}}" mode="aspectFit"></image>
+  </view>
+  <image class="tt-ic tt-sun" src="/assets/icons/ic-sun.png" mode="aspectFit"></image>
+  <image class="tt-ic tt-moon" src="/assets/icons/ic-moon.png" mode="aspectFit"></image>
+</view>

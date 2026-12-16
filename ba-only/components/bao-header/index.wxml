@@ -1,0 +1,12 @@
+<view class="app-header" style="padding-top:{{top}}px">
+  <view class="header-inner {{home ? 'header-home' : ''}}" style="padding-left:{{leftInset}}px;padding-right:{{rightInset}}px">
+    <button wx:if="{{back}}" class="back-button" plain="{{true}}" hover-class="back-pressed" hover-start-time="0" hover-stay-time="55" bindtap="goBack" aria-label="返回">
+      <view class="back-arrow" aria-hidden="true"/>
+    </button>
+    <text wx:if="{{title}}" class="header-title">{{title}}</text>
+    <button wx:if="{{home && showNotices}}" class="notice {{noticeHeld ? 'back-pressed' : ''}}" plain="{{true}}" hover-class="back-pressed" hover-start-time="0" hover-stay-time="55" bindtap="notices" aria-label="通知">
+      <image class="notice-bell" src="/assets/ui/bell.svg" aria-hidden="true" mode="aspectFit"/>
+    </button>
+    <button wx:if="{{home && avatar}}" class="avatar-button" plain="{{true}}" hover-class="back-pressed" hover-start-time="0" hover-stay-time="55" bindtap="profile" aria-label="我的"><image class="header-avatar" src="{{avatar}}" mode="aspectFill"/></button>
+  </view>
+</view>

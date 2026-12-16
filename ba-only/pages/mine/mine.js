@@ -1,0 +1,1 @@
+require('../sections')('mine');

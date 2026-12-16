@@ -1,0 +1,14 @@
+<page-container wx:if="{{detail}}" show="{{detailOpen}}" position="right" z-index="{{100}}" duration="{{event.settings.reducedMotion ? 0 : 270}}"
+  custom-style="width:100vw;height:100vh;background:{{isDark ? '#101a2e' : '#f4f8ff'}};"
+  overlay-style="background:rgba(6,18,43,.13);" bind:afterenter="detailEntered"
+  bind:beforeleave="closeDetail" bind:afterleave="detailLeft">
+  <block wx:if="{{detail.kind === 'player'}}">
+    <detail-player wx:for="{{[detail.query]}}" wx:key="id" query="{{item}}" bind:chapter="nextChapter"/>
+  </block>
+  <scroll-view wx:else class="detail-scroll" scroll-y="{{true}}" enable-back-to-top="{{true}}">
+    <detail-info wx:if="{{detail.kind === 'info'}}" query="{{detail.query}}"/>
+    <detail-profile wx:if="{{detail.kind === 'profile'}}" query="{{detail.query}}"/>
+    <detail-game wx:if="{{detail.kind === 'game'}}" query="{{detail.query}}"/>
+    <detail-activation wx:if="{{detail.kind === 'activation'}}" query="{{detail.query}}"/>
+  </scroll-view>
+</page-container>

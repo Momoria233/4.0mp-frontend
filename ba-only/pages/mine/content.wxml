@@ -1,0 +1,44 @@
+<view class="surface {{isDark ? 'dark' : ''}}" wx:if="{{event}}">
+  <scroll-view class="section-scroll" scroll-y="{{true}}" enable-back-to-top="{{section === 'mine'}}">
+    <bao-header/>
+    <view class="page-body tab-body mine-actions {{event.settings.reducedMotion ? 'reduced' : ''}}">
+      <view class="split mine-heading">
+        <text class="h1">我的</text>
+        <button hover-class="nav-touch" hover-start-time="0" hover-stay-time="65" class="nav-link {{press === 'profile' ? 'nav-pressed' : ''}} plain" bindtap="edit">
+          <image class="ui-icon" src="/assets/ui/edit.svg" mode="aspectFit"/>{{event.profile ? '编辑资料' : '填写资料'}}
+        </button>
+      </view>
+      <bao-pass name="{{event.profile.name}}" avatar="{{event.avatar}}" number="{{event.pass.number}}" date="{{event.eventDetails.date}}" large="{{true}}"/>
+      <text wx:if="{{event.profile.signature}}" class="caption signature">{{event.profile.signature}}</text>
+      <block wx:if="{{event.canEnter}}">
+        <view class="section">
+          <view class="section-head">
+            <text class="h2">个人参与</text>
+            <button hover-class="nav-touch" hover-start-time="0" hover-stay-time="65" class="nav-link {{press === 'records' ? 'nav-pressed' : ''}} plain" data-topic="records" bindtap="info">参与记录<view class="chevron"/></button>
+          </view>
+          <view class="stats panel">
+            <view><text class="stat edition-numeric">{{event.personal}}</text><text class="caption">{{event.labels.personal}}</text></view>
+            <view><text class="stat edition-numeric">{{event.foundCount}}</text><text class="caption">已发现线索</text></view>
+            <view><text class="stat edition-numeric">{{event.challengeCount}}</text><text class="caption">已完成挑战</text></view>
+          </view>
+        </view>
+        <view class="section rows">
+          <button hover-class="nav-touch" hover-start-time="0" hover-stay-time="65" class="nav-link {{press === 'settings' ? 'nav-pressed' : ''}} row" data-topic="settings" bindtap="info">
+            <image class="ui-icon" src="/assets/ui/settings.svg" mode="aspectFit"/><text class="row-main">设置</text><view class="chevron muted"/>
+          </button>
+          <button hover-class="nav-touch" hover-start-time="0" hover-stay-time="65" class="nav-link {{press === 'help' ? 'nav-pressed' : ''}} row" data-topic="help" bindtap="info">
+            <image class="ui-icon" src="/assets/ui/help.svg" mode="aspectFit"/><text class="row-main">帮助与反馈</text><view class="chevron muted"/>
+          </button>
+        </view>
+      </block>
+      <view wx:elif="{{!event.activated && event.phase !== 'post'}}" class="section panel mine-activation">
+        <text class="h2">入场激活</text>
+        <text class="caption">领取实体身份卡后，扫码或输入卡面数字。{{event.phase === 'pre' ? '开场后即可体验剧情、游戏与探索。' : '激活后即可体验剧情、游戏与探索。'}}</text>
+        <button hover-class="nav-touch" hover-start-time="0" hover-stay-time="65" class="nav-link {{press === 'activation' ? 'nav-pressed' : ''}} primary" bindtap="activate">
+          <image class="ui-icon" src="/assets/ui/scan.svg" mode="aspectFit"/>激活身份
+        </button>
+      </view>
+      <text wx:elif="{{event.phase === 'pre'}}" class="section empty">身份已激活，开场后即可体验剧情、游戏与探索。</text>
+    </view>
+  </scroll-view>
+</view>

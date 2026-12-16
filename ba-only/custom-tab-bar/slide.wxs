@@ -1,0 +1,84 @@
+// Keep continuous motion in the WebView. Only send slot changes and the
+// final choice over the bridge, never the frame-by-frame finger positions.
+function place(owner, slot) {
+  var marker = owner.selectComponent('.selection')
+  if (marker) marker.setStyle({transform:'translateX(' + slot * 100 + '%)'})
+}
+
+function sync(value, old, owner) {
+  if (!owner.getState().dragging) place(owner, value / 100)
+}
+
+function begin(e, owner) {
+  var s = owner.getState()
+  if (e.touches.length !== 1) return cancel(e, owner)
+  var data = e.currentTarget.dataset
+  if (data.items[data.index].requiresPass && !data.unlocked) return
+  var p = e.touches[0]
+  s.start = data
+  s.x = p.clientX
+  s.y = p.clientY
+  s.candidate = data.index
+  s.dragging = false
+  s.original = 0
+  for (var i = 0; i < data.items.length; ++i) {
+    if (data.items[i].id === data.selected) s.original = i
+  }
+  owner.callMethod('preview', {index:data.index})
+}
+
+function track(p, owner, e) {
+  var s = owner.getState()
+  var data = s.start
+  if (!data || !p) return
+  var rect = data.rect
+  var dx = Math.abs(p.clientX - s.x)
+  var dy = Math.abs(p.clientY - s.y)
+  if (dy > 40 || (!s.dragging && dy > 12 && dy > dx)) return cancel(e, owner)
+  if (!s.dragging && dx < 5) return
+  if (!rect || !rect.width) return cancel(e, owner)
+  var last = data.items.length - 1
+  var slot = (p.clientX - rect.left) * (last + 1) / rect.width - 0.5
+  slot = Math.min(last, Math.max(0, slot))
+  if (!s.dragging) {
+    s.dragging = true
+    owner.selectComponent('.tabs').addClass('tracking')
+  }
+  var index = Math.round(slot)
+  if (data.items[index].requiresPass && !data.unlocked) index = -1
+  place(owner, slot)
+  if (s.candidate !== index) {
+    s.candidate = index
+    owner.callMethod('preview', {index:index, dragging:true})
+  }
+}
+
+function move(e, owner) {
+  if (e.touches.length !== 1) return cancel(e, owner)
+  track(e.touches[0], owner, e)
+}
+
+function finish(e, owner, cancelled) {
+  var s = owner.getState()
+  if (!s.start) return
+  var index = cancelled || s.candidate < 0 ? s.original : s.candidate
+  if (s.dragging) {
+    s.dragging = false
+    owner.selectComponent('.tabs').removeClass('tracking')
+    place(owner, index)
+  }
+  var origin = s.start.id
+  s.start = null
+  owner.callMethod('release', {index:index, origin:origin, time:e.timeStamp})
+}
+
+function end(e, owner) {
+  if (e.changedTouches && e.changedTouches.length) track(e.changedTouches[0], owner, e)
+  finish(e, owner, false)
+}
+
+function cancel(e, owner) {
+  finish(e, owner, true)
+}
+
+module.exports = {sync:sync, begin:begin, move:move, end:end, cancel:cancel}

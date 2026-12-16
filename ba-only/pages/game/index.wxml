@@ -1,0 +1,16 @@
+<view class="surface detail {{event.settings.reducedMotion ? 'reduced' : ''}} {{isDark ? 'dark' : ''}}" wx:if="{{event}}">
+  <bao-header title="挑战演示" back="{{true}}"/>
+  <view class="page-body standalone game">
+    <view class="game-session">
+      <image class="game-cover" src="{{event.game.cover}}" mode="aspectFill" aria-hidden="true"/>
+      <image class="puzzle-seams" src="/assets/ui/puzzle.svg" mode="scaleToFill" aria-hidden="true"/>
+      <view class="game-title"><text class="h1">{{event.game.title}}</text><text class="game-session-mode">{{mode.title}}</text></view>
+    </view>
+    <view class="game-panel section panel stack">
+      <block wx:if="{{!available}}"><text class="h2">挑战尚未开放</text><button hover-class="tap" hover-start-time="0" hover-stay-time="55" class="secondary" bindtap="back">返回大厅</button></block>
+      <block wx:elif="{{stage === 'intro'}}"><text class="h2">开始演示</text><text class="body-text muted">{{mode.description}}</text><button hover-class="tap" hover-start-time="0" hover-stay-time="55" class="primary" bindtap="start">开始</button></block>
+      <block wx:elif="{{stage === 'run'}}"><text class="h2">演示局进行中</text><text class="body-text muted">提交本局，查看结果和贡献记录。</text><button hover-class="tap" hover-start-time="0" hover-stay-time="55" class="primary" bindtap="finish">提交演示结果</button><button hover-class="tap" hover-start-time="0" hover-stay-time="55" class="plain" bindtap="back">退出本局</button><text wx:if="{{error}}" class="caption">{{error}}</text></block>
+      <block wx:else><text class="h2">{{record.success ? '挑战完成' : '本次未达标'}}</text><text class="body-text muted">{{record.points ? '个人与全场进度已更新 · +' + record.points + ' 点' : (record.duplicate ? '本挑战的贡献已记录' : '结果已记入游玩记录')}}</text><view class="actions"><button hover-class="tap" hover-start-time="0" hover-stay-time="55" class="secondary" bindtap="again">再来一次</button><button hover-class="tap" hover-start-time="0" hover-stay-time="55" class="primary" bindtap="back">返回大厅</button></view></block>
+    </view>
+  </view>
+</view>

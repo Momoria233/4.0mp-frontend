@@ -1,0 +1,12 @@
+{
+  "name": "bao-4-reforge",
+  "private": true,
+  "scripts": {
+    "art": "node tools/export-backgrounds.cjs",
+    "story": "node tools/compile-story.cjs",
+    "renpy": "node tools/prepare-renpy.cjs",
+    "preview": "node tools/build-preview.cjs",
+    "test": "node --test tools/*.test.cjs",
+    "check:wechat": "node tools/check-wechat.cjs"
+  }
+}

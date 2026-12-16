@@ -1,0 +1,17 @@
+<view class="pass {{large ? 'large' : ''}}">
+  <image class="pass-orbit" src="/assets/ui/orbit.svg" mode="aspectFit" aria-hidden="true"/>
+  <view class="pass-top">
+    <text class="pass-brand">BAO 4.0</text>
+    <text class="pass-label">数字身份卡</text>
+    <text class="pass-state {{number ? 'ready' : ''}}"><text class="pass-dot"/>{{number ? '已激活' : '待激活'}}</text>
+  </view>
+  <view class="pass-main">
+    <image wx:if="{{avatar}}" class="pass-avatar" src="{{avatar}}" mode="aspectFill"/>
+    <text class="pass-name">{{name || '游客'}}</text>
+  </view>
+  <view class="pass-bottom">
+    <view wx:if="{{number}}" class="pass-id"><text>身份编号</text><text class="pass-number">{{number}}</text></view>
+    <text wx:else>领卡后激活</text>
+    <text class="pass-date">{{date}}</text>
+  </view>
+</view>

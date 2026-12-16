@@ -1,0 +1,14 @@
+.archive-title { margin:7px 0 16px; }
+.archive-main {
+  --control-width:100%; display:block; text-align:left; overflow:hidden; border-radius:var(--radius);
+  background:linear-gradient(125deg,#132956,#234d9e 60%,#547fd2); color:#fff; box-shadow:var(--shadow);
+}
+.archive-cover { position:relative; display:grid; grid-template-columns:minmax(0,1fr) 44%; min-height:176px; }
+.archive-orbit { position:absolute; height:126%; width:100%; top:-12%; left:18%; opacity:.7; }
+.archive-caption { position:relative; padding:18px 0 18px 20px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:8px; }
+.archive-status { color:#d7eaff; font-size:13px; line-height:1.4; }
+.archive-ending { font-size:clamp(22px,6.5vw,34px); line-height:1.15; font-weight:700; }
+.archive-link { display:flex; align-items:center; gap:8px; margin-top:8px; padding:0 14px; border-radius:14px; background:#fff; color:#163b80; font-size:14px; font-weight:600; line-height:44px; }
+.archive-letter { position:relative; margin:auto; padding-bottom:13px; color:#eef7ff; text-shadow:0 6px 17px rgba(13,34,89,.26); font-size:clamp(103px,34vw,164px); line-height:1; transform:skewX(-8deg); }
+.archive-no { font-size:23px; color:var(--accent); }
+.section > .plain { --control-width:100%; margin-top:10px; }

@@ -1,0 +1,25 @@
+<view aria-hidden="{{!!detail}}" class="surface {{isDark ? 'dark' : ''}}" wx:if="{{actual}}">
+  <bao-header/>
+  <view class="page-body standalone">
+      <text class="state"><text class="dot"/>活动已结束</text>
+      <text class="h1 archive-title">活动存档</text>
+      <button hover-class="nav-touch" hover-start-time="0" hover-stay-time="65" class="nav-link {{press === actual.id ? 'nav-pressed' : ''}} archive-main" data-id="{{actual.id}}" bindtap="read" aria-label="{{'重温' + actual.title}}">
+        <view class="archive-cover">
+          <image class="archive-orbit" src="/assets/ui/orbit.svg" mode="aspectFit" aria-hidden="true"/>
+          <view class="archive-caption"><text class="archive-status">当日实际达成</text><text class="archive-ending">{{actual.title}}</text><view class="archive-link">重温结局<view class="chevron"/></view></view>
+          <text class="archive-letter edition-numeric">{{actual.no}}</text>
+        </view>
+      </button>
+      <view class="section">
+        <view class="section-head"><text class="h2">重温主线</text></view>
+        <view class="rows">
+          <button hover-class="nav-touch" hover-start-time="0" hover-stay-time="65" class="nav-link {{press === item.id ? 'nav-pressed' : ''}} row" wx:for="{{event.chapters}}" wx:key="id" wx:if="{{!item.ending && item.allowed}}" data-id="{{item.id}}" bindtap="read">
+            <text class="edition-numeric archive-no">{{item.no}}</text><text class="row-main">{{item.title}}</text>
+            <view class="row-action">阅读<view class="chevron"/></view>
+          </button>
+        </view>
+      </view>
+      <view class="section"><bao-pass name="{{event.profile.name}}" avatar="{{event.avatar}}" number="{{event.pass.number}}" date="{{event.eventDetails.date}}"/><button hover-class="nav-touch" hover-start-time="0" hover-stay-time="65" class="nav-link {{press === 'records' ? 'nav-pressed' : ''}} plain" data-topic="records" bindtap="info">查看我的参与记录</button></view>
+  </view>
+</view>
+<include src="../detail-layer.wxml"/>

@@ -1,0 +1,29 @@
+.slider-row { padding:14px 0 4px; font-size:15px; }
+.slider-value { color:var(--accent); font-weight:600; font-variant-numeric:tabular-nums; }
+.slider-row .setting-slider { margin:10px 0; }
+.info-action { --control-width:100%; margin-top:20px; }
+.venue-info { overflow:hidden; padding:0; }
+.venue-top {
+  position:relative; display:flex; flex-direction:column; justify-content:center; gap:8px;
+  padding:20px 35% 20px 18px; min-height:118px; color:#fff; background:linear-gradient(120deg,#163577,#2057bf 58%,#53aeff);
+}
+.venue-city { color:#e6efff; font-size:14px; }
+.venue-top .venue-trail { position:absolute; right:-2%; width:39%; height:100%; top:0; }
+.venue-top .h2 { font-size:clamp(18px,5vw,24px); }
+.venue-details { padding:19px; }
+.ticket-cover { width:100%; display:block; height:clamp(114px,34vw,230px); }
+.info-detail { display:flex; align-items:flex-start; gap:10px; color:var(--muted); font-size:15px; line-height:1.65; }
+.info-detail .ui-icon { width:18px; height:18px; margin-top:3px; }
+.info-detail + .info-detail,.venue-details .h2 + .info-detail { margin-top:12px; }
+.ticket-state { display:block; margin-top:16px; padding-top:17px; border-top:1px dashed var(--line); font-size:15px; font-weight:600; color:var(--accent); }
+.schedule-time { font-size:21px; }
+.rows > .caption { padding:12px 0; margin-top:0; border-top:1px solid var(--line); }
+.visitor-identity { display:flex; gap:13px; align-items:center; padding:2px 0 12px; }
+.visitor-identity .visitor-avatar { width:54px; height:54px; flex:none; border-radius:50%; background:var(--soft); }
+.identity-actions { margin-top:4px; }
+.identity-activation { margin-top:10px; }
+.visitor-identity .h2 { overflow-wrap:anywhere; }
+@media (max-width:350px) {
+  .venue-top { padding-left:14px; padding-right:32%; }
+  .venue-top .venue-trail { right:-4%; width:35%; }
+}

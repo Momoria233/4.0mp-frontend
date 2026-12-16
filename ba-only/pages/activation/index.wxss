@@ -1,0 +1,42 @@
+.activation {
+  --ink:#fff; --fill:#265fe4; --accent:#dceaff; --soft:#243e6e;
+  min-height:100vh; color:#fff; overflow:hidden;
+  background:radial-gradient(ellipse 85% 330px at 52% 24%,#1d478f 0%,#122d5e 46%,transparent 100%),#0f1f40;
+}
+.activation-content {
+  max-width:456px; margin:auto; padding:clamp(32px,9vh,82px) 24px calc(28px + env(safe-area-inset-bottom));
+  padding-left:max(24px,calc(env(safe-area-inset-left) + 12px)); padding-right:max(24px,calc(env(safe-area-inset-right) + 12px));
+}
+.card-outline {
+  position:relative; overflow:hidden; width:min(234px,74vw); min-height:138px; padding:17px 18px; margin:0 auto 48px;
+  border:1px solid rgba(214,237,255,.75); border-radius:17px;
+  background:linear-gradient(115deg,#183781,#2055c6 52%,#5ab8ff);
+  transform:rotate(-7deg); box-shadow:0 22px 43px rgba(4,18,49,.4),0 0 48px rgba(96,169,255,.25);
+}
+.card-orbit { position:absolute; width:219px; height:163px; right:-46px; top:-9px; }
+.card-brand { position:relative; display:block; font-size:31px; line-height:1; transform:skewX(-8deg); }
+.card-kind { position:relative; display:block; margin-top:49px; font-size:13px; color:#e1eeff; }
+.pulse { animation:pulse 820ms cubic-bezier(.42,.02,.58,.98) alternate infinite; }
+@keyframes pulse { from { opacity:.84; transform:rotate(-7deg) translateY(4px); } to { opacity:1; transform:rotate(-3deg) translateY(0); } }
+.activation-form,.finish { text-align:center; }
+.light-caption { display:block; margin:10px 0 26px; font-size:15px; line-height:1.58; color:#c6d7f4; }
+.activation-button { --control-width:100%; min-height:50px; margin-top:20px; }
+.activation-alternate { --control-width:100%; display:flex; align-items:center; justify-content:center; min-height:46px; margin-top:8px; color:var(--accent); font-size:15px; font-weight:600; }
+.activation-number-input { width:100%; height:54px; padding:0 13px; border:1px solid #719bdd; border-radius:14px; color:#fff; background:#142e5e; font-size:21px; letter-spacing:2px; }
+.activation-number-placeholder { color:#b8cbef; font-size:15px; letter-spacing:0; }
+.activation-number-input + .activation-button { margin-top:14px; }
+.stages { display:flex; gap:8px; width:100%; margin-top:18px; }
+.stage { flex:1; height:5px; background:#395184; border-radius:4px; }
+.stage.current { background:#91e3ff; }
+.error { display:block; margin-top:13px; color:#ffd1e4; font-size:14px; }
+.finish { animation:arrive 280ms cubic-bezier(.2,.78,.24,1); }
+.reduced .pulse,.reduced .finish { animation:none; }
+@keyframes arrive { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+@media (max-height:680px) {
+  .activation-content { padding-top:25px; }
+  .card-outline { min-height:110px; margin-bottom:31px; }
+  .manual-entry .card-outline { display:none; }
+  .light-caption { margin:8px 0 16px; }
+}
+@media (max-height:440px) { .activation-content { padding-top:12px; } .card-outline { display:none; } }
+@media (prefers-reduced-motion:reduce) { .pulse,.finish { animation:none; } }

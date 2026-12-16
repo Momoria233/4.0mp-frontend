@@ -1,0 +1,18 @@
+<section-bar id="section-bar" can-enter="{{event.canEnter}}" reduced="{{event.settings.reducedMotion}}" covered="{{!!detail}}"/>
+<include src="./detail-layer.wxml"/>
+<!-- Keep one live bar and independently scrolled sections. Mount accessible sections together so switching only changes visibility. -->
+<view wx:if="{{event}}" aria-hidden="{{!!detail}}" class="section-pane {{section === 'home' ? '' : 'pane-hidden'}}">
+  <include src="./home/content.wxml"/>
+</view>
+<view wx:if="{{event.canEnter}}" aria-hidden="{{!!detail}}" class="section-pane {{section === 'story' ? '' : 'pane-hidden'}}">
+  <include src="./story/content.wxml"/>
+</view>
+<view wx:if="{{event.canEnter}}" aria-hidden="{{!!detail}}" class="section-pane {{section === 'games' ? '' : 'pane-hidden'}}">
+  <include src="./games/content.wxml"/>
+</view>
+<view wx:if="{{event.canEnter}}" aria-hidden="{{!!detail}}" class="section-pane {{section === 'scan' ? '' : 'pane-hidden'}}">
+  <include src="./scan/content.wxml"/>
+</view>
+<view wx:if="{{event}}" aria-hidden="{{!!detail}}" class="section-pane {{section === 'mine' ? '' : 'pane-hidden'}}">
+  <include src="./mine/content.wxml"/>
+</view>

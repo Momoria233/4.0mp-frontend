@@ -1,0 +1,19 @@
+<view class="surface detail {{event.settings.reducedMotion ? 'reduced' : ''}} {{isDark ? 'dark' : ''}}" wx:if="{{event}}">
+  <bao-header title="编辑资料" back="{{true}}"/>
+  <view class="page-body standalone">
+    <view class="panel split"><image class="portrait" src="{{avatar}}" mode="aspectFill"/><button hover-class="tap" hover-start-time="0" hover-stay-time="55" class="secondary" bindtap="chooseAvatar">更换头像</button></view>
+    <view class="section"><text class="h3">昵称</text><input class="edit-input {{focused === 'name' ? 'focused' : ''}}" bindfocus="focusField" bindblur="blurField" value="{{name}}" data-field="name" bindinput="input" maxlength="16" placeholder="填写活动中使用的昵称" aria-label="昵称"/></view>
+    <view class="section"><text class="h3">个性签名</text><input class="edit-input {{focused === 'signature' ? 'focused' : ''}}" bindfocus="focusField" bindblur="blurField" value="{{signature}}" data-field="signature" bindinput="input" maxlength="30" placeholder="选填" aria-label="个性签名"/></view>
+    <view class="section">
+      <text class="h3">社交资料</text>
+      <view class="rows social-list">
+        <view wx:for="{{socials}}" wx:key="id" class="row social {{focused === item.id ? 'focused' : ''}}">
+          <image class="social-logo" src="/assets/icons/social-{{item.id}}.png" mode="aspectFit" aria-hidden="true"/>
+          <text class="social-label">{{item.label}}</text>
+          <input class="row-main" data-field="{{item.id}}" bindfocus="focusField" bindblur="blurField" value="{{item.value}}" data-index="{{index}}" bindinput="editSocial" maxlength="30" placeholder="选填" aria-label="{{item.label}}"/>
+        </view>
+      </view>
+    </view>
+    <view class="section"><button hover-class="tap" hover-start-time="0" hover-stay-time="55" class="primary save-profile" bindtap="save" disabled="{{savingPhoto}}">保存资料</button></view>
+  </view>
+</view>

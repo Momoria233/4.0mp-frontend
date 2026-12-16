@@ -1,0 +1,19 @@
+<wxs module="slide" src="./slide.wxs"/>
+<view aria-hidden="{{covered}}" class="bar {{covered ? 'covered' : ''}} {{isDark ? 'dark' : ''}}">
+  <view class="tabs {{animate ? 'animate' : ''}}">
+    <view class="selection" aria-hidden="true" position="{{to}}" change:position="{{slide.sync}}" style="transform:translateX({{to}}%);">
+      <view class="pill"/>
+    </view>
+    <button wx:for="{{items}}" wx:key="id" class="tab {{highlight === item.id ? 'active' : ''}} {{!canEnter && item.requiresPass ? 'locked' : ''}}" disabled="{{!canEnter && item.requiresPass}}" data-id="{{item.id}}"
+      data-index="{{index}}" data-selected="{{selected}}" data-items="{{items}}" data-unlocked="{{canEnter}}" data-rect="{{rect}}"
+      bindtouchstart="{{slide.begin}}" catchtouchmove="{{slide.move}}" bindtouchcancel="{{slide.cancel}}" bindtouchend="{{slide.end}}"
+      bindtap="select" hover-class="none" aria-label="{{!canEnter && item.requiresPass ? item.title + '，尚未解锁' : item.title}}" aria-selected="{{selected === item.id}}">
+      <view class="icon">
+        <image class="tab-icon neutral-icon" src="{{item.icon}}" mode="aspectFit" aria-hidden="true"/>
+        <image class="tab-icon tinted-icon" src="{{item.icon}}" mode="aspectFit" aria-hidden="true"/>
+        <view wx:if="{{!canEnter && item.requiresPass}}" class="tab-lock"/>
+      </view>
+      <text>{{item.title}}</text>
+    </button>
+  </view>
+</view>

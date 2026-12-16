@@ -1,0 +1,37 @@
+<view class="surface {{isDark ? 'dark' : ''}}" wx:if="{{event}}">
+  <scroll-view class="section-scroll" scroll-y="{{true}}" enable-back-to-top="{{section === 'story'}}">
+    <bao-header/>
+    <view class="page-body tab-body">
+      <text class="h1 page-heading">剧情</text>
+      <button wx:if="{{event.main.allowed}}" hover-class="nav-touch" hover-start-time="0" hover-stay-time="65" data-source="featured" class="nav-link {{press === 'featured' ? 'nav-pressed' : ''}} featured-chapter" bindtap="read" data-id="{{event.main.id}}">
+        <view class="chapter-ticket">
+          <image class="chapter-scene {{event.main.coverMode === 'widthFix' ? 'top-crop' : ''}}" src="{{event.main.cover}}" mode="{{event.main.coverMode || 'aspectFill'}}" aria-hidden="true"/>
+          <view class="featured-info">
+            <view class="feature-status">
+              <text>主线　{{event.main.no === '序' ? '序章' : '第 ' + event.main.no + ' 幕'}}</text>
+              <text>{{event.main.state === '新解锁' ? '新章节已开放' : (event.main.complete ? '已读完' : (event.main.percent ? '已读 ' + event.main.percent + '%' : '尚未阅读'))}}</text>
+            </view>
+            <view class="split">
+              <text class="featured-title">{{event.main.title}}</text>
+              <view class="chapter-read">{{event.main.complete ? '重温章节' : (event.main.percent ? '继续阅读' : '开始阅读')}}<view class="chevron"/></view>
+            </view>
+          </view>
+        </view>
+      </button>
+      <view class="section">
+        <view class="section-head"><text class="h2">章节目录</text><text class="muted small">{{event.storyTitle}}</text></view>
+        <view class="rows">
+          <view wx:for="{{event.chapters}}" wx:key="id" wx:if="{{!item.ending}}" class="row chapter-line {{item.allowed ? '' : 'locked'}}">
+            <text class="chapter-number edition-numeric">{{item.no}}</text>
+            <view class="row-main">
+              <text class="h3">{{item.title}}</text><text class="caption">{{item.allowed ? item.description : '完成场内探索后开放'}}</text>
+              <view wx:if="{{item.state === '阅读中'}}" class="chapter-progress"><view class="progress"><view class="progress-fill" style="width:{{item.percent}}%"/></view><text>{{item.percent}}%</text></view>
+            </view>
+            <button wx:if="{{item.allowed}}" hover-class="nav-touch" hover-start-time="0" hover-stay-time="65" class="nav-link {{press === item.id ? 'nav-pressed' : ''}} secondary chapter-action" data-id="{{item.id}}" bindtap="read">{{item.state === '新解锁' ? '新解锁' : (item.complete ? '重温' : (item.percent ? '续读' : '阅读'))}}</button>
+            <view wx:else class="locked-label"><image class="ui-icon" src="/assets/ui/lock.svg"/>未解锁</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

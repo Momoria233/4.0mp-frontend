@@ -1,0 +1,112 @@
+<view class="reader {{settings.reducedMotion ? 'reduced' : ''}} {{clean ? 'clean' : ''}} {{choices.length ? 'choosing' : ''}}" style="--line-size:{{settings.textSize || 17}}px;--controls-top:{{controlsTop}}px;--controls-right:{{controlsRight}}px">
+  <block wx:if="{{blocked}}">
+    <bao-header title="剧情阅读" back="{{true}}"/>
+    <view class="reader-blocked stack"><text class="h1">章节暂未开放</text><text class="body-text">可以返回章节页查看开放状态。</text><button class="secondary" bindtap="back">返回</button></view>
+  </block>
+  <block wx:elif="{{ready}}">
+    <view class="reader-stage {{transition}}" bindtap="stageTap" aria-label="{{clean ? '点按恢复对白' : '点按继续阅读'}}">
+      <image wx:if="{{showArt && frame.background}}" class="reader-bg" src="{{frame.background}}" mode="aspectFill" binderror="mediaFailed"/>
+      <view class="actors {{frame.figures.length === 1 ? 'solo' : ''}}" wx:if="{{showArt}}">
+        <image wx:for="{{frame.figures}}" wx:key="id" class="actor actor-{{item.id}} {{item.position}} {{!clean && frame.actor && item.id !== frame.actor ? 'listening' : 'speaking'}}" src="{{item.src}}" mode="widthFix" binderror="mediaFailed"/>
+      </view>
+    </view>
+    <block wx:if="{{!clean}}">
+      <block wx:if="{{!done}}">
+        <view wx:if="{{panel === 'menu'}}" class="menu-scrim" catchtap="closePanel"/>
+        <view wx:if="{{!panel || panel === 'menu'}}" class="reader-header {{panel === 'menu' ? 'menu-open' : ''}}">
+          <button class="scene-control {{auto ? 'lit' : ''}} {{choices.length ? 'waiting' : ''}}" bindtap="toggleAuto" disabled="{{choices.length > 0}}" aria-label="{{choices.length ? '选择后可开启自动播放' : (auto ? '暂停自动播放' : '自动播放')}}" aria-pressed="{{auto}}" hover-class="scene-pressed" hover-start-time="0" hover-stay-time="50">自动</button>
+          <button class="scene-control {{panel === 'menu' ? 'lit' : ''}}" data-panel="menu" bindtap="openPanel" aria-expanded="{{panel === 'menu'}}" hover-class="scene-pressed" hover-start-time="0" hover-stay-time="50">菜单</button>
+          <scroll-view class="reader-menu" scroll-y aria-hidden="{{panel !== 'menu'}}" aria-label="剧情菜单">
+            <view class="menu-heading">
+              <text class="menu-title">{{heading}}</text>
+              <view class="split">
+                <view class="reader-progress"><view class="read-percent" style="width:{{100 * (index + 1) / total}}%"/></view>
+                <text class="fraction edition-numeric">{{index + 1}} / {{total}}</text>
+              </view>
+            </view>
+            <view class="reader-tools">
+              <button class="reader-tool" bindtap="openPanel" data-panel="backlog" hover-class="tool-pressed" hover-start-time="0"><image class="tool-image" src="/assets/ui/log.svg" mode="aspectFit"/>回看</button>
+              <button class="reader-tool menu-skip {{!canSkip ? 'inactive' : ''}}" bindtap="skipRead" disabled="{{!canSkip}}" aria-label="跳过已读对白" hover-class="tool-pressed" hover-start-time="0"><image class="tool-image" src="/assets/ui/skip.svg" mode="aspectFit"/>跳过已读</button>
+              <button class="reader-tool" bindtap="toggleClean" hover-class="tool-pressed" hover-start-time="0" aria-label="隐藏界面，点击画面恢复"><image class="tool-image" src="/assets/ui/eye.svg" mode="aspectFit"/>隐藏</button>
+              <button class="reader-tool" bindtap="openPanel" data-panel="settings" hover-class="tool-pressed" hover-start-time="0"><image class="tool-image" src="/assets/ui/settings.svg" mode="aspectFit"/>设置</button>
+              <button class="reader-tool menu-return" bindtap="back" hover-class="tool-pressed" hover-start-time="0"><view class="return-icon"/>退出阅读</button>
+            </view>
+          </scroll-view>
+        </view>
+        <scroll-view wx:if="{{choices.length}}" class="choices" scroll-y>
+          <view class="choice-stack">
+            <button class="choice" wx:for="{{choices}}" wx:key="index" data-index="{{index}}" bindtap="choose" hover-class="choice-pressed" hover-start-time="0" hover-stay-time="60">
+              <text class="choice-label">“{{item}}”</text>
+            </button>
+          </view>
+        </scroll-view>
+      </block>
+      <view wx:if="{{mediaError || saveError}}" class="reader-alerts">
+        <view wx:if="{{mediaError}}" class="reader-error split"><text>插画加载失败</text><button class="plain" bindtap="retryArt">重试</button></view>
+        <view wx:if="{{saveError}}" class="reader-error" aria-role="alert">{{saveError}}</view>
+      </view>
+      <view class="reader-dock">
+        <view wx:if="{{done}}" class="reader-finish">
+          <text class="finish-caption">{{chapter.storyTitle}}</text>
+          <text class="finish-title">{{chapter.title}}<text class="finish-end">完</text></text>
+          <text wx:if="{{explore}}" class="finish-hint">在自由探索区找到会场线索，解锁下一章。</text>
+          <view class="actions finish-actions">
+            <button class="secondary" bindtap="back" hover-class="tap">返回</button>
+            <button wx:if="{{next || explore}}" class="primary" bindtap="continueStory" hover-class="tap">{{explore ? '前往探索' : (next.complete ? '重温下一章' : '阅读下一章')}}</button>
+          </view>
+        </view>
+        <view wx:else class="dialog" bindtap="advance">
+          <view class="speaker-row">
+            <text class="speaker">{{frame.speaker || '旁白'}}</text>
+            <text wx:if="{{affiliation}}" class="affiliation">{{affiliation}}</text>
+          </view>
+          <scroll-view class="dialog-scroll" scroll-y scroll-into-view="{{'dialogue-' + index}}">
+            <text id="{{'dialogue-' + index}}" class="line">{{line}}</text>
+          </scroll-view>
+          <button wx:if="{{full && !choices.length && !panel}}" class="advance" catchtap="advance" hover-class="tap" hover-start-time="0" aria-label="{{index + 1 === total ? '完成阅读' : '继续阅读'}}">
+            <view class="advance-mark"/>
+          </button>
+        </view>
+      </view>
+    </block>
+    <view wx:if="{{panel === 'backlog' || panel === 'settings'}}" class="reader-overlay" catchtap="closePanel">
+      <view class="reader-panel" catchtap="noop" aria-role="dialog" aria-label="{{panel === 'backlog' ? '对白回看' : '阅读设置'}}">
+        <view class="split reader-panel-header">
+          <text class="menu-title">{{panel === 'backlog' ? '对白回看' : '阅读设置'}}</text>
+          <button class="panel-close" bindtap="closePanel" hover-class="tap" hover-start-time="0" aria-label="关闭"><view class="close-glyph"/></button>
+        </view>
+        <block wx:if="{{panel === 'backlog'}}">
+          <text class="panel-note">点按任意一句，从这里继续阅读。</text>
+          <scroll-view class="backlog" scroll-y scroll-into-view="{{lastLine}}">
+            <button wx:for="{{backlog}}" wx:key="id" id="{{item.id}}" class="backlog-line {{lastLine === item.id ? 'current' : ''}}" data-index="{{index}}" bindtap="seek" hover-class="tool-pressed">
+              <view class="split"><text class="log-name" style="color:{{item.color || '#c7e9ff'}}">{{item.speaker || '旁白'}}</text><text class="log-index edition-numeric">{{index + 1}}</text></view>
+              <text>{{item.text}}</text>
+              <text class="answer" wx:if="{{item.answer}}">已选择　{{item.answer}}</text>
+            </button>
+          </scroll-view>
+        </block>
+        <scroll-view wx:else class="player-settings" scroll-y>
+          <view class="reader-option split">
+            <text>字号</text>
+            <view class="text-sizes">
+              <button wx:for="{{textSizes}}" wx:key="*this" data-size="{{item}}" class="size-option {{item === settings.textSize ? 'selected' : ''}}" aria-selected="{{item === settings.textSize}}" bindtap="resizeText" hover-class="tool-pressed" hover-start-time="0">{{index === 0 ? '小' : (index === 1 ? '标准' : '大')}}</button>
+            </view>
+          </view>
+          <view class="sample-line">《{{chapter.storyTitle}}》</view>
+          <view class="reader-option split"><text>减少动态效果</text><switch checked="{{settings.reducedMotion}}" color="#169dd7" bindchange="motion" aria-label="减少动态效果"/></view>
+          <view wx:if="{{!settings.reducedMotion}}" class="reader-option">
+            <view class="split">字间隔<text class="option-value">{{settings.textSpeed}} 毫秒</text></view>
+            <slider class="option-slider" min="10" max="65" value="{{settings.textSpeed}}" activeColor="#189fd8" backgroundColor="#bdd1e1" bindchange="speed" aria-label="字间隔"/>
+          </view>
+          <view class="reader-option split"><text>播放音频</text><switch checked="{{settings.sound}}" color="#169dd7" bindchange="sound" aria-label="播放音频"/></view>
+          <view wx:if="{{audioError}}" class="reader-error">音频暂时无法播放，阅读仍可继续。</view>
+          <view class="reader-option">
+            <view class="split">音量<text class="option-value">{{settings.volume}}%</text></view>
+            <slider class="option-slider" min="0" max="100" value="{{settings.volume}}" activeColor="#189fd8" backgroundColor="#bdd1e1" bindchange="volume" aria-label="音量"/>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+  </block>
+  <block wx:else><bao-header title="剧情阅读" back="{{true}}"/><text class="loading-line">正在打开章节…</text></block>
+</view>

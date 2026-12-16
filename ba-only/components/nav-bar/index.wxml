@@ -1,0 +1,6 @@
+<view class="navbar" style="top: {{topRpx}}rpx">
+  <view class="back" bindtap="onBack" hover-class="none">
+    <view class="back-arrow"></view>
+  </view>
+  <text class="nav-title">{{title}}</text>
+</view>

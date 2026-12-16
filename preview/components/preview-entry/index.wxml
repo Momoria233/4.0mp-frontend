@@ -1,0 +1,3 @@
+<view class="preview-strip {{home ? 'home-entry' : ''}}">
+  <button class="preview-entry" bindtap="open" aria-label="打开开发预览">开发预览</button>
+</view>

@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "BAO 4.0",
+  "usingComponents": {
+    "detail-info": "/pages/info/panel",
+    "detail-profile": "/pages/profile/panel",
+    "detail-game": "/pages/game/panel",
+    "detail-activation": "/pages/activation/panel",
+    "detail-player": "/pages/player/panel"
+  },
+  "pageOrientation": "auto"
+}

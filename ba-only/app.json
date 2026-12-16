@@ -1,0 +1,57 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/story/story",
+    "pages/games/games",
+    "pages/scan/scan",
+    "pages/mine/mine",
+    "pages/lifecycle/index",
+    "pages/profile/profile",
+    "pages/info/index",
+    "pages/activation/index",
+    "pages/player/index",
+    "pages/game/index"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundColor": "#E1EFFF",
+    "navigationBarBackgroundColor": "#E1EFFF",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "BAO 4.0"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#586c8a",
+    "selectedColor": "#1859d2",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/story/story",
+        "text": "剧情"
+      },
+      {
+        "pagePath": "pages/games/games",
+        "text": "游戏"
+      },
+      {
+        "pagePath": "pages/scan/scan",
+        "text": "探索"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "usingComponents": {
+    "bao-header": "/components/bao-header/index",
+    "bao-pass": "/components/bao-pass/index"
+  }
+}
