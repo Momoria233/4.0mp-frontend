@@ -1,21 +1,33 @@
 # BAO 4.0 · 用 Ren’Py 写剧情
 
-在 `bao4.0re` 根目录打开终端。只改 `story/` 的源稿和素材。游客版、开发预览和桌面试演共用这份稿子。
+从仓库根目录运行 `git submodule update --init --recursive`。这里的 `story/` 固定了 [bao4.0re-story](https://github.com/Momoria233/bao4.0re-story) 的一个提交，实际剧本在 `story/story/`。网页和小程序共用同一个解析器。
 
-原稿见 [script.docx](../story/assets/script.docx)。剧本以《勇者日志》为题，共用声明在 [script.rpy](../story/game/script.rpy)，目录顺序和内部标记在 [chapters.json](../story/chapters.json)。
+改稿建议在独立仓库的 main 上完成，先测试并推送剧情，再在前端明确更新版本。普通拉取只需 `git pull --ff-only` 后执行 `git submodule update --init --recursive`，会恢复当前前端记录的版本。若要升级到最新 main，先确认子模块没有未提交改动，再运行以下命令。
+
+```powershell
+git submodule update --remote --checkout story
+npm.cmd run story
+npm.cmd test
+npm.cmd run check:wechat
+git diff --submodule=log -- story
+```
+
+检查结果后，将 `story` 指针、`tools/vn-images.json`、`ba-only/data/chapters.js`、`ba-only/assets/vn` 和阅读器的取景文件一并提交到前端。网页部署单独使用剧情仓库的 `dist/`。
+
+原稿见 [script.docx](../story/story/assets/script.docx)。剧本以《勇者日志》为题，共用声明在 [script.rpy](../story/story/game/script.rpy)，目录顺序和内部标记在 [chapters.json](../story/story/chapters.json)。
 
 | 章节 | 文件 | 场景 |
 | --- | --- | --- |
-| 序章 · 意料之外的新地图 | [arrival.rpy](../story/game/scene/arrival.rpy) | 钢铁大陆、天坛 |
-| 第一幕 · 不在计划里的收获 | [signal.rpy](../story/game/scene/signal.rpy) | 永定门、珠市口、前门 |
-| 第二幕 · 有人在等我们 | [palace.rpy](../story/game/scene/palace.rpy) | 故宫 |
-| 第三幕 · 把这座城记下来 | [hill.rpy](../story/game/scene/hill.rpy) | 景山、空间夹层 |
-| 第四幕 · 请把我也写进去 | [lake.rpy](../story/game/scene/lake.rpy) | 什刹海 |
-| 第五幕 · 这一次，我们一起 | [beacons.rpy](../story/game/scene/beacons.rpy) | 鼓楼至地坛 |
-| A · 下一次，还要一起来 | [ending_a.rpy](../story/game/scene/ending_a.rpy) | 地坛、归途 |
-| B · 还没有到最后一页 | [ending_b.rpy](../story/game/scene/ending_b.rpy) | 地坛入夜，仅内部试演 |
+| 序章 · 意料之外的新地图 | [arrival.rpy](../story/story/game/scene/arrival.rpy) | 钢铁大陆、天坛 |
+| 第一幕 · 不在计划里的收获 | [signal.rpy](../story/story/game/scene/signal.rpy) | 永定门、珠市口、前门 |
+| 第二幕 · 有人在等我们 | [palace.rpy](../story/story/game/scene/palace.rpy) | 故宫 |
+| 第三幕 · 把这座城记下来 | [hill.rpy](../story/story/game/scene/hill.rpy) | 景山、空间夹层 |
+| 第四幕 · 请把我也写进去 | [lake.rpy](../story/story/game/scene/lake.rpy) | 什刹海 |
+| 第五幕 · 这一次，我们一起 | [beacons.rpy](../story/story/game/scene/beacons.rpy) | 鼓楼至地坛 |
+| A · 下一次，还要一起来 | [ending_a.rpy](../story/story/game/scene/ending_a.rpy) | 地坛、归途 |
+| B · 还没有到最后一页 | [ending_b.rpy](../story/story/game/scene/ending_b.rpy) | 地坛入夜，仅内部试演 |
 
-场内激活后开放序章。扫描会场线索后开放第一至第五幕。活动存档开放结局 A。标有 `internal: true` 的章节会检查语法，正文不会写入游客或开发预览的 chapters.js。共用素材会一起复制。B 从信标未能同步的情形开始，单独试读，勿接在第五幕的成功通道之后。
+场内激活后开放序章。扫描会场线索后开放第一至第五幕。活动存档开放结局 A。标有 `internal: true` 的章节会检查语法，正文不会写入游客或开发预览的 chapters.js。只复制公开章节使用的素材。B 从信标未能同步的情形开始，单独试读，勿接在第五幕的成功通道之后。
 
 原稿中重复的终战仅演出一次。现场游戏以注释标出位置，永定门有一次不影响结局的拼图选择。没有接入现场积分或舞台计时。
 
@@ -29,13 +41,11 @@
 
 ## 场景与立绘
 
-[场景总览](story-art.jpg) 包含 14 张用 ImageGen 生成的冬日场景插画。[原草图](../story/assets/sketches) 中保留了 13 张 SVG。珠市口、前门共用 street。地坛的黄昏、同步、通道开启和入夜分别对应 altar、light、portal、night。序章用 journal_start，获得宫灯后的日志用 journal。
+[素材目录](../story/story/assets) 和 [分章脚本](../story/story/game/scene) 归剧情仓库维护。在独立仓库修改实拍图、取景或立绘后，根据 [剧情工程说明](../story/README.md) 重新导出。实拍镜头来自 `assets/photos`，手账镜头已撤下，日志相关文字仍保留。没有实拍的场景和特效仍用插画。内部结局的源码在公开剧情仓库中可见，前端不打包该结局。
 
-更换场景时，在 [高清原图](../story/assets/artwork) 中替换同名的 3:2 PNG。运行 `npm.cmd run art`（需要 ImageMagick 7），再运行 `npm.cmd run preview` 和 `npm.cmd run renpy`。首次命令会重新导出全部背景，生成 [桌面版](../story/game/background) 1080 × 720 和 [小程序版](../story/assets/mobile) 720 × 480 的 JPG。普通编译只依赖 Node.js。
+前端的 `npm.cmd run story` 只处理公开章节引用的图，按照内容哈希复用已提交的 WebP。首次加入或替换背景时需要 ImageMagick 7。数字编号的照片保留原构图，由 `web/framing.js` 与 `web/framing.css` 决定取景。脚本自动将它们复制到小程序阅读器目录。普通检出可以直接用 Node.js 22 编译。
 
-也可直接替换桌面版 JPG 并运行编译。编译器会核对桌面图的 SHA-256，若图片有变化，会直接使用新版桌面图，避免继续显示旧的小程序图。再次执行 `npm.cmd run art` 会覆盖这类直接修改。
-
-凯伊和爱丽丝使用原稿旁的透明 PNG，去除透明边距并缩小后放入 [figure](../story/game/figure)。暂时共用同一套服装和表情。老师是视点角色，通讯和其他配角用姓名框及旁白表现。当前脚本没有配乐。
+两人各使用一套服装和表情。老师是视点角色，通讯和其他配角用姓名框及旁白表现。当前脚本没有配乐。
 
 阅读器用白字显示姓名，旁边的蓝字来自 [controller.js](../ba-only/pages/player/controller.js) 的 `affiliations`。键名取角色的 `image` 标签，省略时用角色变量名。没有配置就只显示姓名。角色的 `color` 仍用于回看。更换立绘后，可在 [index.wxss](../ba-only/pages/player/index.wxss) 的 `.actor-标签` 中调 `--anchor`。例如脸在图宽的 20% 处就填 `-20%`。调整这两项不会重置阅读进度。
 

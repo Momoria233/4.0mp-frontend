@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "art": "node tools/export-backgrounds.cjs",
+    "figures": "node tools/export-figures.cjs",
     "story": "node tools/compile-story.cjs",
     "renpy": "node tools/prepare-renpy.cjs",
     "preview": "node tools/build-preview.cjs",

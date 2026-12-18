@@ -1,0 +1,24 @@
+/* The scenic band remains visible above the characters even on shorter phones. */
+.photo-stage { overflow:hidden; background:#091c2d; }
+.photo-stage .photo-shade { position:absolute; top:0; left:0; width:100%; pointer-events:none; }
+@media (orientation:portrait) {
+  .reader:not(.clean) .photo-stage .actor {
+    top:calc((100vh - var(--dock-size)) * .475);
+    width:min(105vw,calc((100vh - var(--dock-size)) * .775));
+  }
+  .reader:not(.clean) .photo-stage .actor.left { left:20%; }
+  .reader:not(.clean) .photo-stage .actor.right { left:80%; }
+  .reader:not(.clean) .photo-stage .solo .actor {
+    top:calc((100vh - var(--dock-size)) * .40);
+    width:min(138vw,calc((100vh - var(--dock-size)) * .98));
+  }
+  .reader:not(.clean) .photo-stage .solo .actor.right { left:66%; }
+}
+@media (orientation:landscape) {
+  .reader:not(.clean) .photo-stage .actor { width:min(61vw,99vh); top:max(7vh,calc(var(--controls-top) + 44px)); }
+  .reader:not(.clean) .photo-stage .actor.left { left:19%; }
+  .reader:not(.clean) .photo-stage .actor.right { left:81%; }
+}
+@media (orientation:landscape) and (max-height:400px) {
+  .dialog-scroll { height:calc(var(--dock-size) - var(--foot) - var(--voice-size) * 1.74 - 38px); }
+}

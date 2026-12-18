@@ -1,12 +1,13 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const { definitions, compileScene } = require('./compile-story.cjs');
 const bundles = require('../ba-only/data/chapters');
 const route = require('../ba-only/utils/story-route');
 
-const asset = (_,name) => '/assets/vn/' + name;
+const asset = (_,name) => 'assets/' + name;
 const defs = definitions([
   'define v = Character("林", image="visitor", color="#a4e4ff")',
   'image bg hall = "background/atrium.jpg"',
@@ -92,10 +93,29 @@ test('invalid or unsupported RPY fails at the source line', () => {
   }),/script\.rpy:1.*缺少素材/);
 });
 
+test('desktop figure sizing keeps plain asset paths and rejects expressions', () => {
+  const image = 'image visitor = Transform("figure/visitor.png", xysize=(530, 548))';
+  assert.equal(definitions(image,asset).images.get('visitor'),defs.images.get('visitor'));
+  assert.throws(()=>definitions(image.replace('530','get_width()'),asset),/script\.rpy:1/);
+});
+
+test('full-resolution RGBA figures have matching mobile exports', () => {
+  const hashes = require('../story/story/assets/mobile/figure/sources.json');
+  for (const [name,hash] of Object.entries(hashes)) {
+    const png = fs.readFileSync(path.join(__dirname,'../story/story/game/figure',name));
+    assert.equal(png[25],6,name + ' · 需要 RGBA PNG');
+    assert.ok(png.readUInt32BE(16) >= 1080,name + ' · 立绘分辨率过低');
+    assert.equal(createHash('sha256').update(png).digest('hex'),hash,name + ' · 请更新移动版立绘');
+    const webp = path.parse(name).name + '.webp';
+    assert.deepEqual(fs.readFileSync(path.join(__dirname,'../ba-only/assets/vn/figure',webp)),
+      fs.readFileSync(path.join(__dirname,'../story/story/assets/mobile/figure',webp)));
+  }
+});
+
 test('checked-in bundles match the RPY sources and reference packaged artwork and audio', () => {
-  const read = file => fs.readFileSync(path.join(__dirname,'../story/game',file),'utf8');
+  const read = file => fs.readFileSync(path.join(__dirname,'../story/story/game',file),'utf8');
   const defs = definitions(read('script.rpy'),asset);
-  for (const {id,file,title,internal} of require('../story/chapters.json').chapters) {
+  for (const {id,file,title,internal} of require('../story/story/chapters.json').chapters) {
     const compiled = compileScene(read('scene/'+file),file,defs,asset);
     if (internal) {
       assert.equal(bundles[id],undefined);
@@ -103,10 +123,38 @@ test('checked-in bundles match the RPY sources and reference packaged artwork an
     }
     assert.equal(bundles[id].revision,compiled.revision,id+' · 请运行 npm run story');
     assert.equal(bundles[id].meta.title,title);
-    for (const frame of compiled.frames) {
+    for (const frame of bundles[id].frames) {
       for (const src of [frame.background,frame.music,frame.effect,...frame.figures.map(figure=>figure.src)].filter(Boolean)) {
         assert.ok(fs.existsSync(path.join(__dirname,'../ba-only',src)),src);
       }
     }
+  }
+});
+
+test('WeChat and web share chapter revisions, photo framing and published assets', () => {
+  const root = path.resolve(__dirname,'..');
+  const story = path.join(root,'story');
+  const {output} = require('../story/tools/compile-story.cjs').build(story);
+  const {framing} = require('../ba-only/pages/player/framing');
+  const photos = new Set();
+  assert.deepEqual(Object.keys(bundles),Object.keys(output));
+  for (const [id,part] of Object.entries(output)) {
+    assert.equal(bundles[id].revision,part.revision);
+    for (const [i,frame] of part.frames.entries()) {
+      const item = bundles[id].frames[i];
+      const name = path.parse(frame.background).name;
+      assert.equal(item.text,frame.text);
+      assert.equal(item.background,'/assets/vn/background/'+name+'.webp');
+      if (/^\d+$/.test(name)) {
+        assert.ok(framing[name]);
+        photos.add(name);
+      }
+    }
+  }
+  assert.ok(photos.size>0);
+  for (const ext of ['css','js']) {
+    const shared = fs.readFileSync(path.join(story,'web/framing.'+ext),'utf8');
+    const actual = fs.readFileSync(path.join(root,'ba-only/pages/player/framing.'+(ext==='css'?'wxss':ext)),'utf8');
+    assert.equal(actual.replaceAll('\r\n','\n'),shared.replaceAll('\r\n','\n'));
   }
 });

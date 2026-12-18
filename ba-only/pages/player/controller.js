@@ -1,6 +1,14 @@
 const activity = require('../../utils/activity');
 const storyRoute = require('../../utils/story-route');
 const ui = require('../../utils/presentation');
+const {compose,framing} = require('./framing');
+
+function cropFor(frame, size, font) {
+  const id = frame?.background?.match(/\/(\d+)\.webp$/)?.[1];
+  if (!id || !framing[id] || !size?.windowWidth || !size.windowHeight) return null;
+  const inset = Math.max(6,(size.screenHeight - size.safeArea?.bottom) || 0);
+  return compose(id,size.windowWidth,size.windowHeight,font || 17,inset);
+}
 
 // UI labels use Character's image tag (or its script id for offstage voices).
 // Keep these out of the chapter hashes so styling never resets a checkpoint.
@@ -33,14 +41,16 @@ module.exports = {
     const part = chapter.no === '序' ? '序章' : /^\d+$/.test(chapter.no) ? '第 ' + chapter.no + ' 幕' : '结局 ' + chapter.no;
     this.setData({ ready:true, chapter, heading:part + '　' + chapter.title, settings:this.settings });
   },
-  onResize() { this.updateControls(); },
-  updateControls() {
+  onResize(event) { this.updateControls(event?.size || event); },
+  updateControls(size) {
     const info = wx.getWindowInfo?.() || wx.getSystemInfoSync?.();
     if (!info) return;
+    this.screen = {...info,...size};
     const rect = wx.getMenuButtonBoundingClientRect?.();
-    const width = info.windowWidth;
+    const width = this.screen.windowWidth;
     const valid = rect && rect.left > width / 2 && rect.right <= width && rect.height > 0;
     this.setData({
+      crop:cropFor(this.data.frame,this.screen,this.settings?.textSize),
       controlsTop:valid ? Math.max(0, rect.top + rect.height / 2 - 22) : info.statusBarHeight || 0,
       controlsRight:valid ? width - rect.left + 10 : width - (info.safeArea?.right ?? width) + 106
     });
@@ -91,7 +101,8 @@ module.exports = {
     this.chars = Array.from(frame.text);
     this.known = Math.max(this.index, this.known);
     this.setData({
-      index:this.index, total:this.storyPath.total, frame, affiliation:affiliations[frame.actor] || '', line:'', full:false,
+      index:this.index, total:this.storyPath.total, frame, crop:cropFor(frame,this.screen,this.settings.textSize),
+      affiliation:affiliations[frame.actor] || '', line:'', full:false,
       choices:menu ? menu.labels : [], canSkip:!menu && this.known > this.index, mediaError:false,
       transition:animate ? frame.transition : '', auto:menu ? false : this.data.auto
     });
@@ -229,7 +240,7 @@ module.exports = {
     if (result.status === 'ok') {
       this.settings = result.settings;
       if (this.embedded && 'reducedMotion' in patch) ui.updateMotion(result.settings.reducedMotion);
-      this.setData({ settings:this.settings });
+      this.setData({ settings:this.settings, crop:cropFor(this.data.frame,this.screen,this.settings.textSize) });
     } else wx.showToast({ title:result.title, icon:'none' });
   },
   armAudio() {

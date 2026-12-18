@@ -156,7 +156,7 @@ function compile(projectFolder, label) {
   const layers = Object.values(JSON.parse(fs.readFileSync(path.join(project, 'pages/home/home.json'), 'utf8')).usingComponents);
   screens.push(...layers.map(name => name.slice(1)));
   const templates = [...screens.map(name => name + '.wxml'), 'pages/detail-layer.wxml'];
-  const styles = ['app.wxss', ...screens.map(name => name + '.wxss')];
+  const styles = ['app.wxss', 'pages/player/framing.wxss', ...screens.map(name => name + '.wxss')];
   const compiled = run(project, 'wcc.exe', ['-d', ...templates, 'custom-tab-bar/slide.wxs']);
   run(project, 'wcsc.exe', ['-lc', ...styles]);
   checkMarkup(compiled);
