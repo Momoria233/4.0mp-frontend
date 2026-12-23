@@ -1,0 +1,77 @@
+name: Sync story
+on:
+  schedule:
+    - cron: '3-58/5 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/sync-story.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-story
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: .gitmodules
+          sparse-checkout-cone-mode: false
+      - id: compare
+        run: |
+          set -eo pipefail
+          latest=$(git ls-remote --exit-code https://github.com/Momoria233/bao4.0re-story.git refs/heads/main | cut -f1)
+          if [[ "$(git rev-parse HEAD:story)" != "$latest" ]]; then
+            echo changed=true >> "$GITHUB_OUTPUT"
+          fi
+
+  sync:
+    needs: check
+    if: needs.check.outputs.changed == 'true' || github.event_name != 'schedule'
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          submodules: true
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build and test both readers
+        run: |
+          git -C story fetch origin main
+          git -C story checkout --detach FETCH_HEAD
+          npm --prefix story run build
+          npm --prefix story test
+          if ! command -v magick >/dev/null; then
+            choco install imagemagick -y --no-progress
+            export PATH="$(find '/c/Program Files' -maxdepth 1 -name 'ImageMagick*' | head -1):$PATH"
+          fi
+          npm run story
+          npm test
+      - name: Publish tested revision and generated files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- story tools/vn-images.json ba-only/data/chapters.js ba-only/assets/vn ba-only/pages/player/framing.js ba-only/pages/player/framing.wxss
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Sync story $(git -C story rev-parse --short HEAD)"
+          gh auth setup-git
+          git push origin HEAD:main

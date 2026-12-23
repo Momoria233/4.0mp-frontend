@@ -2,7 +2,7 @@
 
 从仓库根目录运行 `git submodule update --init --recursive`。这里的 `story/` 固定了 [bao4.0re-story](https://github.com/Momoria233/bao4.0re-story) 的一个提交，实际剧本在 `story/story/`。网页和小程序共用同一个解析器。
 
-改稿建议在独立仓库的 main 上完成，先测试并推送剧情，再在前端明确更新版本。普通拉取只需 `git pull --ff-only` 后执行 `git submodule update --init --recursive`，会恢复当前前端记录的版本。若要升级到最新 main，先确认子模块没有未提交改动，再运行以下命令。
+将改稿推送到剧情 main 后，[Sync story](https://github.com/Momoria233/4.0mp-frontend/actions/workflows/sync-story.yml) 每 5 分钟检查一次，排队可能延迟。检测到新提交后，工作流构建网页、编译小程序剧情并测试两端，成功才推送前端 main。可点 Run workflow 立即检查。网页预览单独发布。普通拉取只需 `git pull --ff-only` 后执行 `git submodule update --init --recursive`，会恢复当前前端记录的版本。若需在本机手动升级到最新 main，先确认子模块没有未提交改动，再运行以下命令。
 
 ```powershell
 git submodule update --remote --checkout story
