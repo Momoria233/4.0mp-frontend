@@ -26,7 +26,26 @@ const skyline = {
 }
 const clamp = (v,min,max) => Math.min(Math.max(min,v),max)
 
-function compose(id, width, height, font, inset) {
+// The 2160 × 2100 render places the cargo door at 33.7% of the frame height.
+// Lift the ramp above the actors and dialogue, then recenter in clean mode.
+function steelCrop(screen, clean) {
+  const portrait = screen <= 1
+  const aspect = 2160/2100
+  const h = Math.max(screen/aspect, portrait ? (clean ? 1.06 : 1.04) : 2.07)
+  const w = h*aspect/screen
+  const left = clamp(.5-w*(portrait ? .492 : .53),1-w,0)
+  const y = clean ? .405 : portrait ? .222 : Math.min(.355,.19*h-.05)
+  const top = Math.min(0,y-h*.337)
+  const pct = v => (100*v).toFixed(4)+'%'
+  return {
+    image:'left:'+pct(left)+';top:'+pct(top)+';width:'+pct(w)+';height:'+pct(h)+';',
+    shade:top+h>=1 ? 'display:none;' : 'height:'+pct(top+h)+';background:linear-gradient(transparent 72%,#091c2d 100%);'
+  }
+}
+
+function compose(id, width, height, font, inset, clean=false) {
+  if (id==='steel') return steelCrop(width/height,clean)
+  if (clean || !framing[id]) return null
   const [x,y,zoom,py,ly] = framing[id]
   const aspect = vertical.includes(+id) ? 2/3 : 3/2
   const portrait = width <= height

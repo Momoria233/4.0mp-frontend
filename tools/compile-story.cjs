@@ -28,14 +28,13 @@ function build(root) {
     const file = assets.get(name);
     if (!file) throw Error('缺少剧情资源 '+name);
     const base = path.basename(name);
-    const photo = /^background\/\d+\.jpg$/.test(name);
     const background = name.startsWith('background/');
     const figure = name.startsWith('figure/') && hashes[base] === sha(file);
     const assetName = background || figure ? name.replace(/\.(jpg|png)$/,'.webp') : name;
     const target = path.join(project,'assets/vn',assetName);
     fs.mkdirSync(path.dirname(target),{recursive:true});
     if (background) {
-      const original = photo ? path.join(masters,'photos',base) : file;
+      const original = source.readerSource(moduleRoot,base,file);
       const key = sha(original);
       const prior = cached[assetName];
       if (prior?.source !== key || !fs.existsSync(target) || sha(target)!==prior.result) {

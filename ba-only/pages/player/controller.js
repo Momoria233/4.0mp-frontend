@@ -1,13 +1,13 @@
 const activity = require('../../utils/activity');
 const storyRoute = require('../../utils/story-route');
 const ui = require('../../utils/presentation');
-const {compose,framing} = require('./framing');
+const {compose} = require('./framing');
 
-function cropFor(frame, size, font) {
-  const id = frame?.background?.match(/\/(\d+)\.webp$/)?.[1];
-  if (!id || !framing[id] || !size?.windowWidth || !size.windowHeight) return null;
+function cropFor(frame, size, font, clean) {
+  const id = frame?.background?.match(/\/([\w-]+)\.webp$/)?.[1];
+  if (!id || !size?.windowWidth || !size.windowHeight) return null;
   const inset = Math.max(6,(size.screenHeight - size.safeArea?.bottom) || 0);
-  return compose(id,size.windowWidth,size.windowHeight,font || 17,inset);
+  return compose(id,size.windowWidth,size.windowHeight,font || 17,inset,clean);
 }
 
 // UI labels use Character's image tag (or its script id for offstage voices).
@@ -50,7 +50,7 @@ module.exports = {
     const width = this.screen.windowWidth;
     const valid = rect && rect.left > width / 2 && rect.right <= width && rect.height > 0;
     this.setData({
-      crop:cropFor(this.data.frame,this.screen,this.settings?.textSize),
+      crop:cropFor(this.data.frame,this.screen,this.settings?.textSize,this.data.clean),
       controlsTop:valid ? Math.max(0, rect.top + rect.height / 2 - 22) : info.statusBarHeight || 0,
       controlsRight:valid ? width - rect.left + 10 : width - (info.safeArea?.right ?? width) + 106
     });
@@ -79,7 +79,7 @@ module.exports = {
     this.save();
     this.stopTimers();
     this.pauseAudio();
-    this.setData({ auto:false, clean:false });
+    this.setData({ auto:false, clean:false, crop:cropFor(this.data.frame,this.screen,this.settings.textSize) });
   },
   onUnload() {
     if (this.bundle && !this.data.blocked) this.save();
@@ -126,7 +126,8 @@ module.exports = {
   toggleClean() {
     if ((this.data.panel && this.data.panel !== 'menu') || this.data.done) return;
     this.stopTimers();
-    this.setData({ panel:'', clean:!this.data.clean, auto:false });
+    const clean = !this.data.clean;
+    this.setData({ panel:'', clean, auto:false, crop:cropFor(this.data.frame,this.screen,this.settings.textSize,clean) });
     this.revealLine();
   },
   advance() {
