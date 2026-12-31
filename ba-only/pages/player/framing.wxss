@@ -13,11 +13,32 @@
     width:min(138vw,calc((100vh - var(--dock-size)) * .98));
   }
   .reader:not(.clean) .photo-stage .solo .actor.right { left:66%; }
+  .reader:not(.clean) .photo-stage .solo .actor.center {
+    top:calc((100vh - var(--dock-size)) * .475);
+    width:min(105vw,calc((100vh - var(--dock-size)) * .775));
+  }
+  /* With the dock hidden, keep the full figures below the central landmark. */
+  .reader.clean .photo-stage .actor {
+    top:74%;
+    width:min(68vw,46vh);
+  }
+  .reader.clean .photo-stage .solo .actor { width:min(95vw,46vh); }
 }
 @media (orientation:landscape) {
   .reader:not(.clean) .photo-stage .actor { width:min(61vw,99vh); top:max(7vh,calc(var(--controls-top) + 44px)); }
   .reader:not(.clean) .photo-stage .actor.left { left:19%; }
   .reader:not(.clean) .photo-stage .actor.right { left:81%; }
+  .reader:not(.clean) .photo-stage .solo .actor.center { left:22%; }
+  .reader.clean .photo-stage .solo .actor { left:23%; width:min(49vw,76vh); }
+}
+@media (orientation:landscape) and (min-width:560px) {
+  /* Keep the two puzzle replies below the gate's roofline. */
+  .reader.choosing .choices {
+    left:5%; width:90%; bottom:calc(var(--dock-size) + 2vh);
+    height:max(calc(clamp(46px,6vh,72px) + 12px),calc(var(--voice-size) * 1.42 + 34px));
+  }
+  .reader.choosing .choice-stack { flex-direction:row; min-height:0; }
+  .reader.choosing .choice { flex:1; }
 }
 @media (orientation:landscape) and (max-height:400px) {
   .dialog-scroll { height:calc(var(--dock-size) - var(--foot) - var(--voice-size) * 1.74 - 38px); }

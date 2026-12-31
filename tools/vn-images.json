@@ -4,8 +4,8 @@
     "result": "6ce2e7c8e0eab770b914498971188982485564f6fca777f312900f425dcc1a63"
   },
   "background/rift.webp": {
-    "source": "0686768d27bacae37c5cfdf2abd1272e2439903a25905a665cb89d47e84b5b37",
-    "result": "7ae1fd4b61a4e475964f6d5db10de0e6a5055e2274bdd5ed849ba668166ea211"
+    "source": "000a2241980e3eaddb16436385a5ba5bf12e854d7c7d22c00b495eb5f58d5903",
+    "result": "904c0a0114fbf7587de418bce282273d3126b94d6188cfb7551e0475887608e7"
   },
   "background/9489.webp": {
     "source": "5a2cdc7e160cb35ebdfd72faaba8fe92617f5ffb51d798e7ac15a00e92876afb",
@@ -24,12 +24,12 @@
     "result": "f060f3cbd6658376422be2df337e8919f23fd6cf199b9173aae6b3dcd85014b1"
   },
   "background/gate.webp": {
-    "source": "498fa26235cdf569785da4550f39426c30f2c5aeb9667dff0496f3dbdfa1bfd9",
-    "result": "1c81f0ac9ade52d4beb99e8081a36a59d283a7a861f12c38abfdd4f791a2f604"
+    "source": "2299ab8f301783bfa4358044a298ac62dea9eb6f178addcffeaf0a2e2c437e8c",
+    "result": "475d8aa1aa79279131d3c898031ad94ce52ec123081d41700b145950b709ae60"
   },
   "background/street.webp": {
-    "source": "5feeec68e30873ca177b63573bc1dd4f57dd243d275961749088f70d8836acc7",
-    "result": "f23b5a8fb4ef6e821959e2d3ad22bddf996d3f32676d0f0c8e366323ed87af76"
+    "source": "f3c399cb9bd18e6d20bda647eeb73927e50913d5d6c4857d4e04d0e539976e99",
+    "result": "181a90d0bd51128294efbaa3bece977c3c07f9d7de9b1c7396bbbd2a22ea7298"
   },
   "background/9402.webp": {
     "source": "92fc0af3181aaa05e63c1b1f9baae4b4805b5ca5729c1c8c9c6a60ab52fe7ff1",
@@ -59,6 +59,10 @@
     "source": "e42e16d7393affc6d11af61bd4db0df12bcf753f5b1a981512eeef179bb2a6c9",
     "result": "46dd8fc4e31e4e6d1a1939f386f3d2cf9ddaccef840e4ac4415567759ad69486"
   },
+  "background/rift_stars.webp": {
+    "source": "02ed2d22f720c117840f27d9deb1737bd3849240ac19d285c5c6962e76a4a227",
+    "result": "769f2dfdcdacb9fb01ebb7ca104f5d64e5fe46c593bd1eef928076187a3d36f1"
+  },
   "background/9386.webp": {
     "source": "044a20584f9fd1cd63aeeb7d5a8cfef39f4dcd4c627d637ea810c72cb3405a5f",
     "result": "3ef61f97f4eeaed3484ebe97bba5a838e2884c269fff0401115570d1b4ec7326"
@@ -84,11 +88,11 @@
     "result": "c861036d394b64b056eb4e8860a81a6e8ea8ffa5ebe0031522deafd5efc6bebe"
   },
   "background/light.webp": {
-    "source": "f6ecc412a3fd566c663884b0efbb4b1f5b566fe172c9b0e5ad660c21209039de",
-    "result": "439ea90583751ce7a8d045d3d909027763fd7f6129b4c19e537feab19c4e2a05"
+    "source": "902b142f506cd17cea4fc5b9bce741c2e452e57bbfc495acbc2495b6b73e4dc5",
+    "result": "7d00ec4040ffc666f0670431cfeab9fd1798ee0839e75b4ae47da1c0f3cb5fae"
   },
   "background/portal.webp": {
-    "source": "6885bc911201807283bfeba9795ac3c23db40ef17cc5edb6564dabfc9350135d",
-    "result": "eadc660f8fde1c9488aa5bd73c2f13dff7e525a3882f4227a8bfd15070be6ae1"
+    "source": "edfd47b7fac0d26e02a1024e531b9b335ba8e0eceab5a78a6d859d2932e782f1",
+    "result": "147589e6d14e68d6d23e6da24e2918f86c33d61d845303a62d63be3d57bebec5"
   }
 }

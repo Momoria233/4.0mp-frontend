@@ -1,6 +1,14 @@
 // Coordinates refer to the upright source, before any viewport cropping.
 // Focus x/y, portrait photo height in screens, desired focus height for each layout.
+// The 9178 sequence follows the light into the portal, then the burner in ending B.
+const portalFocus = [.50,.278,.75,.21,.292]
+const altarFocus = [.50,.49,.75,.37,.32]
+// The snow-covered roof and star share the same ring centre.
+const riftFocus = [.50,.36,.85,.25,.34]
 const framing = {
+  rift:riftFocus, rift_stars:riftFocus,
+  light:portalFocus, portal:portalFocus, altar:altarFocus, night:altarFocus,
+  gate:[.50,.30,.80,.24,.30], street:[.556,.34,.84,.278,.30],
   9489:[.45,.39,1.03,.34,.32], 9432:[.48,.37,.89,.23,.30],
   9477:[.495,.54,.82,.22,.30], 9444:[.50,.42,.73,.21,.29],
   9478:[.495,.53,1.04,.23,.30], 9411:[.49,.45,1.08,.26,.29],
@@ -20,6 +28,8 @@ const vertical = [9478,9411,9241,9023,9389,9385]
 // For wide screens, preserve the skyline or roof finial when recentering
 // the courtyard or doorway would otherwise crop it out.
 const skyline = {
+  light:.09,portal:.09,altar:.405,night:.405,
+  gate:.052,street:.107,
   9023:.43,9025:.45,9048:.36,9175:.40,9178:.406,
   9223:.286,9241:.44,9243:.33,9273:.395,9342:.18,9369:.215,
   9399:.02,9402:.11,9411:.34,9432:.18,9444:.22,9477:.35,9478:.36
@@ -45,7 +55,7 @@ function steelCrop(screen, clean) {
 
 function compose(id, width, height, font, inset, clean=false) {
   if (id==='steel') return steelCrop(width/height,clean)
-  if (clean || !framing[id]) return null
+  if (!framing[id] || (clean && /^\d+$/.test(id))) return null
   const [x,y,zoom,py,ly] = framing[id]
   const aspect = vertical.includes(+id) ? 2/3 : 3/2
   const portrait = width <= height
@@ -58,14 +68,16 @@ function compose(id, width, height, font, inset, clean=false) {
   // Let the photo finish underneath the actors if filling the whole height
   // would push the landmark entirely behind them. Never stretch either axis.
   const minEnd = portrait ? Math.min(.60,free*.89) : .74
-  const h = Math.max(screen/aspect*(!portrait && +id===9273 ? 1.18 : 1),portrait ? zoom : 1, (minEnd-aim)/(1-y))
+  const h = Math.max(screen/aspect*(!portrait && +id===9273 ? 1.18 : 1),portrait && !clean ? zoom : 1, (minEnd-aim)/(1-y))
   const w = h*aspect/screen
   const focusX = +id===9432 ? (portrait ? .36 : .39) : .50
   const left = clamp(focusX-w*x,1-w,0)
   // On compact landscape phones the controls extend over the right roof corner.
   const roofMargin = portrait ? .045 : (+id===9273 && width<760 ? 48/height : .054)
-  const limit = skyline[id] === undefined ? -h : roofMargin-h*skyline[id]
-  const top = clamp(Math.max(aim-h*y,limit),minEnd-h,0)
+  // Without dialogue, keep the crescent in the same sky as the preceding shot.
+  const horizon = clean && (id==='altar' || id==='night') ? .09 : skyline[id]
+  const limit = horizon === undefined ? -h : roofMargin-h*horizon
+  const top = clamp(Math.max(clean ? (1-h)/2 : aim-h*y,limit),minEnd-h,0)
   const end = Math.min(1,top+h)
   const pct = n => (100*n).toFixed(4)+'%'
   return {
