@@ -4,6 +4,10 @@ const env = require('../ba-only/utils/environment');
 const activity = require('../ba-only/utils/activity');
 const { buildPayload } = require('../ba-only/utils/checkin');
 
+function createInnerAudioContext() {
+  return { onError() {}, play() {}, pause() {}, stop() {}, destroy() {} };
+}
+
 function mount(route, query = {}) {
   let config;
   global.Page = page => { config = page; };
@@ -81,6 +85,7 @@ function navigation(t, guest = false) {
   const changes = [];
   env.readOverrides = () => ({phase:'in'});
   global.wx = {
+    createInnerAudioContext,
     getStorageSync:key => store.get(key) || '',
     setStorageSync:(key,value) => store.set(key,structuredClone(value)),
     switchTab() { assert.fail('a bottom tab press must not replace the WebView'); }
@@ -318,6 +323,7 @@ test('actual page handlers connect activation, player checkpoints, scanning, gam
   global.getCurrentPages = () => [{}, {}];
   const redirects = [];
   global.wx = {
+    createInnerAudioContext,
     getStorageSync: key => local.has(key) ? structuredClone(local.get(key)) : '',
     setStorageSync: (key, value) => local.set(key, structuredClone(value)),
     navigateBack: () => {},
@@ -432,6 +438,7 @@ function readerSession() {
   env.readOverrides = () => phase;
   const navigation = [];
   global.wx = {
+    createInnerAudioContext,
     getStorageSync:key=>structuredClone(store.get(key)),
     setStorageSync:(key,value)=>store.set(key,structuredClone(value)),
     switchTab:({url})=>navigation.push(url),
@@ -441,6 +448,28 @@ function readerSession() {
   return { phase, navigation };
 }
 const tap = dataset => ({currentTarget:{dataset}});
+
+test('story audio plays by default and respects mute after reopening the reader', () => {
+  readerSession();
+  const heard = [];
+  wx.createInnerAudioContext = () => ({
+    ...createInnerAudioContext(),
+    play() { heard.push(this.src); }
+  });
+  const reader = mount('player/index',{id:'arrival'});
+  assert.equal(reader.data.settings.sound,true);
+  const firstCue = reader.storyPath.frames.findIndex(frame => frame.effect);
+  assert.ok(firstCue > 0);
+  for (let i=0; i<firstCue; i++) reader.advance();
+  assert.deepEqual(heard,[reader.storyPath.frames[firstCue].effect]);
+  reader.sound({detail:{value:false}});
+  reader.onUnload();
+  const replay = mount('player/index',{id:'arrival',replay:'1'});
+  assert.equal(replay.data.settings.sound,false);
+  for (let i=0; i<firstCue; i++) replay.advance();
+  assert.equal(heard.length,1);
+  replay.onUnload();
+});
 
 test('reader menu pauses playback, switches tools and keeps the current line', () => {
   readerSession();

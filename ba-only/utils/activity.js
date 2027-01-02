@@ -6,7 +6,7 @@ const environment = require('./environment');
 const bundles = require('../data/chapters');
 const storyRoute = require('./story-route');
 
-const settingsDefaults = { sound: false, volume: 65, reducedMotion: false, textSpeed: 30, textSize: 17 };
+const settingsDefaults = { sound: true, volume: 65, reducedMotion: false, textSpeed: 30, textSize: 17 };
 
 function read() {
   const stored = storage.get(environment.stateKey, null);
